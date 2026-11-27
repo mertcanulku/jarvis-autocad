@@ -12,10 +12,12 @@ from __future__ import annotations
 import base64
 import os
 import queue
+import re
 import sys
 import threading
 import webbrowser
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from .. import yollar
 from ..ayarlar import AyarHatasi, yukle
@@ -25,7 +27,61 @@ BASLIK = "Jarvis kurulumu"
 WEB = Path(__file__).resolve().parent / "web"
 TURLER = [("hepsi", None), ("blok", "INSERT"), ("yay", "ARC"), ("çoklu çizgi", "LWPOLYLINE"),
           ("daire", "CIRCLE"), ("çizgi", "LINE")]
+# Sihirbazın açabileceği adresler: Telegram, uygulama mağazaları. Başka hiçbir şey açılmaz.
+IZINLI_SITELER = frozenset({"t.me", "telegram.org", "desktop.telegram.org", "web.telegram.org",
+                            "apps.apple.com", "play.google.com"})
+_KULLANICI_ADI = re.compile(r"[A-Za-z][A-Za-z0-9_]{3,31}")
 _WEBVIEW2 = r"SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+
+
+def izinli_baglanti(url: str) -> bool:
+    """Yalnız Telegram/mağaza https adresleri ve tg://resolve?domain=<kullanıcı adı> geçer."""
+    url = str(url or "")
+    if len(url) > 300 or any(c.isspace() or ord(c) < 32 or c in "\"'<>\\`" for c in url):
+        return False
+    try:
+        u = urlsplit(url)
+        port = u.port
+    except ValueError:
+        return False
+    if u.username is not None or u.password is not None or port is not None:
+        return False
+    if u.scheme == "https":
+        return u.hostname in IZINLI_SITELER and u.netloc == u.hostname
+    if u.scheme == "tg":
+        q = parse_qs(u.query, keep_blank_values=True)
+        return (u.netloc == "resolve" and not u.path and not u.fragment and list(q) == ["domain"]
+                and len(q["domain"]) == 1 and bool(_KULLANICI_ADI.fullmatch(q["domain"][0])))
+    return False
+
+
+def telegram_masaustu_var() -> bool:
+    """Telegram Desktop kuruluysa tg:// bağlantılarını o açar (kayıt defterinde tg protokolü)."""
+    try:
+        import winreg
+    except ImportError:
+        return False
+    for kok, yol in ((winreg.HKEY_CURRENT_USER, r"Software\Classes	g\shell\open\command"),
+                     (winreg.HKEY_CLASSES_ROOT, r"tg\shell\open\command")):
+        try:
+            with winreg.OpenKey(kok, yol) as k:
+                if str(winreg.QueryValueEx(k, "")[0]).strip():
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def qr_svg(url: str) -> str:
+    """Telefondan okutulacak QR kodu (SVG). Yalnız izinli https adresleri için üretilir."""
+    if not url.startswith("https://") or not izinli_baglanti(url):
+        return ""
+    try:
+        import segno
+        return segno.make(url, error="m").svg_inline(scale=1, border=2, dark="#0f172a", light="#ffffff",
+                                                    omitsize=True)
+    except Exception:
+        return ""
 
 
 def _cizimler(klasor: str) -> list[str]:
@@ -63,6 +119,7 @@ class Api:
             "gelistirme": yollar.jarvis_exe() is None,
             "ayar_yolu": str(yollar.ayar_yolu().resolve()),
             "gorseller": self._gorseller(),
+            "telegram_masaustu": telegram_masaustu_var(),
             "eski": {"token": "", "kisiler": [], "klasor": "", "varsayilan": "", "secimler": {}},
         }
         try:
@@ -211,10 +268,13 @@ class Api:
 
     # ---------- bağlantı ----------
     def bagla_ac(self, url: str) -> bool:
-        if not str(url).startswith("https://t.me/"):
+        if not izinli_baglanti(url):
             return False
         webbrowser.open(url)
         return True
+
+    def qr(self, url: str) -> str:
+        return qr_svg(url)
 
     # ---------- bitir ----------
     def bitir(self, veri: dict) -> dict:

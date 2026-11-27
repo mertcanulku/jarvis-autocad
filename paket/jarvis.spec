@@ -7,10 +7,10 @@ gizli = ["win32timezone", "pythoncom", "pywintypes", "win32com.client"]
 veri = [(str(KOK / "paket" / "gorseller"), "gorseller")]
 
 bot = Analysis([str(KOK / "paket" / "jarvis_giris.py")], pathex=[str(KOK)], hiddenimports=gizli, datas=veri,
-               excludes=["pytest", "webview", "clr", "pythonnet"])
+               excludes=["pytest", "webview", "clr", "pythonnet", "segno"])
 # Sihirbaz: pywebview (WebView2) arayüzü; WebView2 yoksa tkinter'e düşer (ikisi de pakette).
 sih = Analysis([str(KOK / "paket" / "kurulum_giris.py")], pathex=[str(KOK)],
-               hiddenimports=gizli + ["webview.platforms.edgechromium", "webview.platforms.winforms", "clr"],
+               hiddenimports=gizli + ["webview.platforms.edgechromium", "webview.platforms.winforms", "clr", "segno"],
                datas=veri + [(str(KOK / "jarvis" / "kurulum" / "web"), "jarvis/kurulum/web")],
                excludes=["pytest", "PyQt5", "PyQt6", "PySide2", "PySide6", "qtpy", "gi", "cefpython3",
                          "webview.platforms.qt", "webview.platforms.gtk", "webview.platforms.cef",

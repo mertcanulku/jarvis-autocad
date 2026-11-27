@@ -73,13 +73,67 @@ def test_tur_oku_bilinmeyen_katmani_reddeder():
     assert web.Api().tur_oku("kapilar", "X") is False  # AutoCAD işçisi yok
 
 
-def test_bagla_ac_yalniz_telegram(monkeypatch):
+IZINLI = [
+    "https://t.me/BotFather", "https://t.me/ofis_jarvis_bot",
+    "tg://resolve?domain=BotFather", "tg://resolve?domain=ofis_jarvis_bot",
+    "https://telegram.org/apps", "https://desktop.telegram.org/", "https://web.telegram.org/",
+    "https://apps.apple.com/app/telegram-messenger/id686449807",
+    "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+]
+YASAK = [
+    "file:///C:/Windows/system32/calc.exe", "http://t.me/BotFather", "https://t.me.kotu.com/x",
+    "https://kotu.com/?https://t.me/", "https://t.me@kotu.com/", "https://u:p@t.me/x", "https://t.me:8443/x",
+    "https://my.telegram.org/", "https://api.telegram.org/bot123/getMe", "javascript:alert(1)",
+    "tg://resolve?domain=Bot Father", "tg://resolve?domain=a", "tg://resolve?domain=x&start=1",
+    "tg://msg?text=x", "tg://resolve/x?domain=BotFather", "ms-settings:", "https://t.me/a\nb",
+    "https://t.me/\"onclick", "", None, "https://t.me/" + "x" * 300,
+]
+
+
+def test_izinli_baglanti_listesi():
+    for u in IZINLI:
+        assert web.izinli_baglanti(u), u
+    for u in YASAK:
+        assert not web.izinli_baglanti(u), u
+
+
+def test_bagla_ac_yalniz_izin_listesi(monkeypatch):
     acilan = []
     monkeypatch.setattr(web.webbrowser, "open", acilan.append)
     api = web.Api()
-    assert api.bagla_ac("https://t.me/BotFather") is True
-    assert api.bagla_ac("file:///C:/Windows/system32/calc.exe") is False
-    assert acilan == ["https://t.me/BotFather"]
+    for u in IZINLI:
+        assert api.bagla_ac(u) is True
+    for u in YASAK:
+        assert api.bagla_ac(u) is False
+    assert acilan == IZINLI
+
+
+def test_qr_yalniz_https_izinli_adres():
+    svg = web.Api().qr("https://t.me/ofis_jarvis_bot")
+    assert svg.startswith("<svg") and "viewBox" in svg and "<path" in svg
+    assert "<script" not in svg
+    assert web.qr_svg("tg://resolve?domain=BotFather") == ""
+    assert web.qr_svg("https://kotu.com/") == ""
+
+
+def test_baslangic_telegram_masaustu_bilgisi(tmp_path, monkeypatch):
+    monkeypatch.setattr(web.yollar, "ayar_yolu", lambda: tmp_path / "yok.yaml")
+    monkeypatch.setattr(web.sistem, "autocad_durumu", lambda: ("yok", ""))
+    monkeypatch.setattr(web, "telegram_masaustu_var", lambda: True)
+    assert web.Api().baslangic()["telegram_masaustu"] is True
+
+
+def test_arayuz_telegram_yardimi_ve_baglantilari():
+    html = (web.WEB / "index.html").read_text(encoding="utf-8")
+    for u in ["https://telegram.org/apps", "https://desktop.telegram.org/", "https://web.telegram.org/",
+              "https://apps.apple.com/app/telegram-messenger/id686449807",
+              "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+              "tg://resolve?domain=", "https://t.me/BotFather"]:
+        assert u in html, u
+        if not u.endswith("="):
+            assert web.izinli_baglanti(u), u
+    for konu in ["/mybots", "API Token", "Unauthorized", "already taken", "my.telegram.org", "api.telegram.org"]:
+        assert konu in html, konu
 
 
 def test_bitir_dogrulanmamis_anahtarla_yazmaz(tmp_path, monkeypatch):

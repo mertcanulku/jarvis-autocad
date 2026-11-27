@@ -170,7 +170,84 @@ select.giris{cursor:pointer;width:100%}
 .basamaklar{display:flex;flex-direction:column;gap:7px;margin:10px 0 4px}
 .basamak{display:flex;gap:12px;align-items:flex-start}
 .basamak .no{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--ana),var(--ana2))}
-.basamak div{line-height:1.45;color:#334155;padding-top:4px;font-size:13.5px}
+.basamak{cursor:pointer;padding:6px 9px;border-radius:12px;border:1.5px solid transparent;transition:background .2s,border .2s}
+.basamak:hover{background:#f8fafc}
+.basamak.aktif{background:#f6f7ff;border-color:rgba(91,91,240,.35)}
+.basamak.gecti .no{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.basamak .no svg{width:13px;height:13px}
+.basamak > div{line-height:1.45;color:#334155;padding-top:3px;font-size:13.5px;min-width:0}
+.basamak .b-baslik{font-weight:600;color:var(--metin)}
+.basamak .b-detay{display:none;font-size:12.8px;color:#475569;margin-top:4px;line-height:1.5}
+.basamak.aktif .b-detay{display:block;animation:gir .3s}
+.basamak .b-detay i{color:#1e293b}
+/* Telegram yoksa */
+.tg-yok{padding:0;overflow:hidden}
+.tg-yok-ac{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;transition:background .2s}
+.tg-yok-ac:hover{background:#f8fafc}
+.tg-yok-ac .k-ikon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#e0f2fe;color:#0284c7;flex:none}
+.tg-yok-ac .k-ikon svg{width:18px;height:18px}
+.tg-yok-ac .a-yazi{flex:1;min-width:0}
+.tg-yok-ac .a-yazi b{display:block;font-size:14px}
+.tg-yok-ac .a-yazi span{font-size:12.5px;color:var(--soluk)}
+.tg-yok-ac .ok svg{width:18px;height:18px;color:var(--soluk);transition:transform .25s;display:block}
+.tg-yok.acik .tg-yok-ac .ok svg{transform:rotate(180deg)}
+.tg-yok-ic{display:none;padding:2px 16px 16px;border-top:1px solid var(--cizgi)}
+.tg-yok.acik .tg-yok-ic{display:block;animation:gir .3s}
+.kur-izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.kur-kutu{border:1px solid var(--cizgi);border-radius:13px;padding:12px;background:#fbfcfe;display:flex;flex-direction:column;gap:6px}
+.kur-kutu h4{margin:0 0 4px;font-size:13px;display:flex;align-items:center;gap:7px}
+.kur-kutu h4 svg{width:16px;height:16px;color:var(--ana)}
+.kur-kutu .dugme{width:100%;justify-content:center;padding:8px 12px;font-size:13px}
+.qr-satir{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:12px;color:var(--soluk);line-height:1.4}
+.qr-satir .qr{width:72px;flex:none}
+.hesap-adim{margin:12px 0 0;padding:0;list-style:none;counter-reset:h;display:flex;flex-direction:column;gap:6px}
+.hesap-adim li{counter-increment:h;display:flex;gap:10px;font-size:13px;line-height:1.45;color:#334155}
+.hesap-adim li::before{content:counter(h);width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--ana-acik);color:var(--ana)}
+/* QR ve açma satırı */
+.qr{background:#fff;border-radius:10px;border:1px solid var(--cizgi);padding:3px;aspect-ratio:1;display:grid;place-items:center}
+.qr svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.qr:empty::after{content:"";width:34%;height:34%;border-radius:50%;border:3px solid #cbd5e1;border-right-color:transparent;animation:don .8s linear infinite}
+.ac-satir{display:flex;align-items:center;gap:14px;margin:12px 0 8px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#f0f7ff,#f3f1ff);border:1px solid #dde4ff}
+.ac-kutu{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.ac-kutu .soluk{line-height:1.4}
+.veya{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.6px}
+.qr-kutu{display:flex;align-items:center;gap:10px;flex:none}
+.qr-kutu .qr{width:88px}
+.qr-kutu span{font-size:12px;color:var(--soluk);line-height:1.35;width:80px}
+.qr-kutu b{display:block;color:var(--metin);font-size:12.5px}
+.dugme.kucuk{padding:7px 12px;font-size:12.5px}
+.dugme-baglanti{all:unset;cursor:pointer;color:inherit;font-weight:700;text-decoration:underline;margin-left:4px}
+/* yardım çekmecesi */
+.cekmece-perde{position:fixed;inset:0;background:rgba(11,16,32,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:44}
+.cekmece-perde.acik{opacity:1;pointer-events:auto}
+.cekmece{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:92vw;background:#f8fafc;z-index:45;box-shadow:-20px 0 60px rgba(15,23,42,.25);
+  transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cekmece.acik{transform:none}
+.c-ust{padding:18px 20px;background:linear-gradient(115deg,#4338ca,#5b5bf0 50%,#0ea5c6);color:#fff;display:flex;gap:12px;align-items:center;flex:none}
+.c-ust .bant-ikon{width:44px;height:44px;border-radius:14px}
+.c-ust .bant-ikon svg{width:24px;height:24px}
+.c-ust b{font-size:17px;display:block}
+.c-ust span{font-size:12.5px;opacity:.9}
+.c-ust button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.16);margin-left:auto;flex:none}
+.c-ust button svg{width:18px;height:18px}
+.c-liste{flex:1;overflow:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.sss{border:1.5px solid var(--cizgi);border-radius:13px;background:#fff;transition:border .2s,box-shadow .2s}
+.sss[open]{border-color:rgba(91,91,240,.4);box-shadow:var(--golge)}
+.sss summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;font-weight:600;font-size:13.5px;line-height:1.35}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary .s-ikon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--ana-acik);color:var(--ana)}
+.sss summary .s-ikon svg{width:15px;height:15px}
+.sss summary .ok{margin-left:auto;color:#94a3b8;flex:none}
+.sss summary .ok svg{width:16px;height:16px;display:block;transition:transform .2s}
+.sss[open] summary .ok svg{transform:rotate(180deg)}
+.sss .s-ic{padding:0 14px 13px 50px;font-size:13px;line-height:1.55;color:#334155;user-select:text}
+.sss .s-ic p{margin:0 0 7px}
+.sss .s-ic ul{margin:0 0 6px;padding-left:18px}
+.sss .s-ic li{margin-bottom:4px}
+.sss .s-ic code,.b-detay code{background:var(--ana-acik);color:#3730a3;border-radius:6px;padding:1px 6px;font-family:Consolas,monospace;font-size:12.3px}
+.sss .s-ic .dugmeler{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.sss.vurgu{animation:vurgu 1.4s}
+@keyframes vurgu{30%{box-shadow:0 0 0 4px rgba(91,91,240,.28)}}
 .basamak code{background:var(--ana-acik);color:#3730a3;border-radius:6px;padding:1px 6px;font-family:Consolas,monospace;font-size:12.5px}
 .bot-kart{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #bbf7d0;animation:gir .4s}
 .bot-kart .avatar{width:42px;height:42px;font-size:16px}
@@ -201,21 +278,53 @@ select.giris{cursor:pointer;width:100%}
 .t-noktalar{display:flex;justify-content:center;gap:6px;padding:8px;background:#0f172a}
 .t-noktalar b{width:7px;height:7px;border-radius:50%;background:#475569;cursor:pointer}
 .t-noktalar b.acik{background:#fff}
-.tel-not{text-align:center;font-size:11.5px;color:var(--soluk);margin-top:10px}
+.tel-not{text-align:center;font-size:11.5px;color:var(--soluk);margin-top:8px}
+.t-durum{position:absolute;top:10px;left:24px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;color:#0f172a;z-index:2}
+.t-durum i{display:flex;gap:2px;align-items:flex-end}
+.t-durum i b{width:3px;background:#0f172a;border-radius:1px}
+.t-ust .dogrulu{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#5b5bf0;color:#fff;margin-left:4px}
+.t-ust .dogrulu svg{width:9px;height:9px}
+.t-ust b{display:flex!important;align-items:center}
+.balon small{display:block;margin-top:3px;font-size:10.5px;line-height:1.3}
+.balon.o small{color:#4f46e5;font-weight:600}
+.balon.gizli{display:none}
+.balon.durgun{opacity:1;transform:none;animation:none}
+.balon.yeni.o{box-shadow:0 0 0 2px rgba(91,91,240,.55),0 6px 16px rgba(91,91,240,.22)}
+.balon.yeni.ben{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(91,91,240,.55)}
+.anahtar-yazi.kopyala{animation:kopyala 1.3s infinite}
+@keyframes kopyala{50%{background:#fde68a;border-color:#d4a514}}
+.t-baslat{flex:1;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ana),var(--ana2));color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;letter-spacing:.8px;position:relative}
+.t-baslat::after{content:"";position:absolute;inset:-4px;border-radius:13px;border:2px solid rgba(91,91,240,.6);animation:nabiz 1.4s infinite}
+@keyframes nabiz{0%{opacity:1;transform:scale(.96)}100%{opacity:0;transform:scale(1.08)}}
+.t-alt div.yazili{color:#1e293b}
+.t-alt div.yazili::after{content:"";width:1.5px;height:14px;background:#5b5bf0;margin-left:2px;animation:imlec 1s steps(2) infinite}
+@keyframes imlec{50%{opacity:0}}
+.t-tost{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);background:rgba(15,23,42,.9);color:#fff;font-size:11px;padding:6px 12px;border-radius:99px;white-space:nowrap;animation:gir .3s;z-index:3}
+.tel-kontrol{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+.tel-kontrol button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--golge);color:var(--metin)}
+.tel-kontrol button:hover{color:var(--ana)}
+.tel-kontrol button svg{width:15px;height:15px}
+.tel-kontrol span{font-size:12px;color:var(--soluk);min-width:86px;text-align:center;font-weight:600}
 
 .avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff!important;font-size:14px;
   background:linear-gradient(135deg,#818cf8,#22d3ee)}
 
 /* ---------- 3. kişiler ---------- */
-.radar-kart{text-align:center;padding:26px 22px}
-.radar{position:relative;width:200px;height:200px;margin:4px auto 10px;display:grid;place-items:center}
+.radar-kart{text-align:center;padding:18px 20px}
+.radar{position:relative;width:150px;height:150px;margin:0 auto 6px;display:grid;place-items:center}
 .radar .halka{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(91,91,240,.5);animation:dalga 2.4s ease-out infinite;opacity:0}
 .radar .halka:nth-child(2){animation-delay:.8s}
 .radar .halka:nth-child(3){animation-delay:1.6s}
 @keyframes dalga{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1);opacity:0}}
-.radar .merkez{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;color:#fff;position:relative;z-index:2;
+.radar .merkez{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;position:relative;z-index:2;
   background:linear-gradient(135deg,var(--ana),var(--ana2));box-shadow:0 14px 34px rgba(91,91,240,.45);transition:all .4s}
-.radar .merkez svg{width:42px;height:42px}
+.radar .merkez svg{width:34px;height:34px}
+.bota-ulas{display:flex;align-items:center;gap:14px;justify-content:center;margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#f0f7ff,#f3f1ff);border:1px solid #dde4ff;text-align:left}
+.bota-ulas .ac-kutu{align-items:center;text-align:center}
+.bota-ulas .ac-kutu .soluk{overflow-wrap:anywhere}
+.mini-adim{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 0;padding:0;list-style:none;counter-reset:m}
+.mini-adim li{counter-increment:m;font-size:12.5px;color:#334155;display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--cizgi);border-radius:99px;padding:4px 11px 4px 4px}
+.mini-adim li::before{content:counter(m);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ana),var(--ana2));color:#fff;font-weight:700;font-size:11px}
 .radar .merkez .tik{display:none}
 .radar.yakalandi .halka{border-color:rgba(22,163,74,.55)}
 .radar.yakalandi .merkez{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 14px 34px rgba(22,163,74,.45);animation:pat .55s cubic-bezier(.2,1.6,.4,1)}
@@ -418,19 +527,49 @@ select.giris{cursor:pointer;width:100%}
       <div class="sayfa" data-sayfa="bot">
         <div class="bot-izgara">
           <div>
+            <div class="kart tg-yok" id="tg-yok">
+              <button class="tg-yok-ac" id="tg-yok-ac"><span class="k-ikon" data-ikon="telefon"></span>
+                <span class="a-yazi"><b>Telegram'ın yok mu? Önce onu kur</b><span>Ücretsiz · telefon numaranla 2 dakikada hesap açılır</span></span>
+                <span class="ok" data-ikon="asagi"></span></button>
+              <div class="tg-yok-ic">
+                <div class="kur-izgara">
+                  <div class="kur-kutu">
+                    <h4><span data-ikon="telefon"></span>Telefona kur</h4>
+                    <button class="dugme ikincil" data-bagla="https://play.google.com/store/apps/details?id=org.telegram.messenger"><span data-ikon="indir"></span>Android · Google Play</button>
+                    <button class="dugme ikincil" data-bagla="https://apps.apple.com/app/telegram-messenger/id686449807"><span data-ikon="indir"></span>iPhone · App Store</button>
+                    <div class="qr-satir"><div class="qr" data-qr="https://telegram.org/apps"></div><span>Ya da bunu telefonunun kamerasıyla okut: indirme sayfası açılır.</span></div>
+                  </div>
+                  <div class="kur-kutu">
+                    <h4><span data-ikon="bilgisayar"></span>Bilgisayara kur (önerilir)</h4>
+                    <button class="dugme ikincil" data-bagla="https://desktop.telegram.org/"><span data-ikon="indir"></span>Telegram Desktop'ı indir</button>
+                    <button class="dugme ikincil" data-bagla="https://web.telegram.org/"><span data-ikon="ag"></span>Kurmadan tarayıcıda aç</button>
+                    <p class="soluk" style="margin:4px 0 0;line-height:1.45">Bilgisayarda da Telegram olunca BotFather'ın verdiği anahtarı kopyalayıp buraya yapıştırmak çok kolaylaşır.</p>
+                  </div>
+                </div>
+                <ol class="hesap-adim">
+                  <li><span>Telefonda Telegram'ı aç, <b>Mesajlaşmaya başla</b>'ya dokun.</span></li>
+                  <li><span>Telefon numaranı <b>+90</b> ile yaz; SMS ile gelen kodu gir, adını yaz. Hesabın hazır.</span></li>
+                  <li><span>Bilgisayardaki Telegram (Desktop ya da web) bir QR kod gösterir. Telefonda <b>Ayarlar › Cihazlar › Masaüstü cihaz bağla</b> ile o kodu okut.</span></li>
+                </ol>
+              </div>
+            </div>
+
             <div class="kart">
               <div style="display:flex;align-items:center;gap:12px">
                 <h2 style="flex:1;margin:0"><span class="k-ikon" data-ikon="robot"></span>BotFather ile 1 dakikada bot aç</h2>
-                <button class="dugme tg" data-bagla="https://t.me/BotFather"><span data-ikon="gonder"></span>BotFather'ı aç</button>
+                <button class="dugme hayalet kucuk" data-yardim=""><span data-ikon="soru"></span>Takıldın mı?</button>
               </div>
-              <p class="soluk" style="margin-top:6px">BotFather, Telegram'ın resmi bot açma aracıdır. Ücretsizdir.</p>
-              <div class="basamaklar">
-                <div class="basamak"><span class="no">1</span><div>Telegram'da aramaya <b>BotFather</b> yaz, mavi tikli olanı aç ve <b>Başlat</b>'a dokun. Ya da yukarıdaki düğmeye bas.</div></div>
-                <div class="basamak"><span class="no">2</span><div><code>/newbot</code> yaz. Bota bir ad ver (ör. <b>Ofis Jarvis</b>).</div></div>
-                <div class="basamak"><span class="no">3</span><div>Sonu <b>bot</b> ile biten bir kullanıcı adı ver (ör. <code>ofis_jarvis_bot</code>). Alınmışsa başka ad dene.</div></div>
-                <div class="basamak"><span class="no">4</span><div>BotFather <code>123456789:AAH...</code> biçiminde uzun bir anahtar verir. Kopyala, aşağıya yapıştır. Bu anahtar botunun şifresidir, kimseyle paylaşma.</div></div>
+              <p class="soluk" style="margin-top:6px">BotFather, Telegram'ın kendi bot açma hesabıdır; ücretsizdir. İngilizce cevap verir, ne dediğini aşağıda Türkçe yazdık.</p>
+              <div class="ac-satir">
+                <div class="ac-kutu">
+                  <button class="dugme tg" id="botfather-ac"><span data-ikon="gonder"></span>BotFather'ı aç</button>
+                  <span class="soluk" id="botfather-not"></span>
+                </div>
+                <span class="veya">ya da</span>
+                <div class="qr-kutu"><div class="qr" data-qr="https://t.me/BotFather"></div><span><b>Telefondan</b>kamerayla okut, BotFather açılır</span></div>
               </div>
-              <span class="etiket" style="display:flex;align-items:center;gap:6px;margin-top:16px">Bot anahtarını buraya yapıştır</span>
+              <div class="basamaklar" id="bf-basamaklar"></div>
+              <span class="etiket" style="display:flex;align-items:center;gap:6px;margin-top:14px">Bot anahtarını buraya yapıştır</span>
               <div class="alan">
                 <input class="giris yazi-kod" id="token" placeholder="123456789:AAH..." spellcheck="false" autocomplete="off">
                 <button class="dugme ana" id="dogrula">Doğrula</button>
@@ -441,7 +580,10 @@ select.giris{cursor:pointer;width:100%}
           </div>
           <div>
             <div class="telefon" id="telefon"></div>
-            <div class="tel-not" id="tel-not">Temsilî çizim: BotFather sohbeti aşağı yukarı böyle ilerler.</div>
+            <div class="tel-kontrol" id="tel-kontrol">
+              <button id="tel-geri" title="Önceki adım"></button><span id="tel-adim"></span><button id="tel-ileri" title="Sonraki adım"></button><button id="tel-oynat" title="Kendiliğinden ilerlesin / dursun"></button>
+            </div>
+            <div class="tel-not" id="tel-not">Temsilî çizim: BotFather sohbeti aşağı yukarı böyle ilerler. Adımlara basarak gezebilirsin.</div>
           </div>
         </div>
       </div>
@@ -455,9 +597,18 @@ select.giris{cursor:pointer;width:100%}
               <div class="merkez"><span class="tel" data-ikon="telefon"></span><span class="tik" data-ikon="tik"></span></div>
             </div>
             <div class="radar-yazi" id="radar-yazi"></div>
-            <p class="soluk" id="radar-alt"></p>
-            <button class="dugme tg" id="bota-git" style="margin-top:8px"><span data-ikon="gonder"></span><span id="bota-git-yazi">Botu aç</span></button>
+            <p class="soluk" id="radar-alt" style="margin:2px 0 0"></p>
+            <div class="bota-ulas">
+              <div class="ac-kutu">
+                <button class="dugme tg" id="bota-git"><span data-ikon="gonder"></span><span id="bota-git-yazi">Botu aç</span></button>
+                <span class="soluk" id="bota-git-not">bu bilgisayarda</span>
+              </div>
+              <span class="veya">ya da</span>
+              <div class="qr-kutu"><div class="qr" id="bot-qr"></div><span><b>Telefondan</b>kamerayla okut, “merhaba” yaz</span></div>
+            </div>
+            <ol class="mini-adim"><li>Botu aç</li><li><span><b>BAŞLAT</b>'a dokun</span></li><li>“merhaba” yaz</li></ol>
             <div class="durum" id="dinleme-uyari" style="text-align:left"></div>
+            <button class="dugme hayalet kucuk" data-yardim="cevapyok" style="margin-top:8px"><span data-ikon="soru"></span>Yazdım ama görünmüyorum</button>
           </div>
           <div class="kart">
             <h2><span class="k-ikon" data-ikon="kisiler"></span>Botu kullanabilecekler</h2>
@@ -578,6 +729,7 @@ select.giris{cursor:pointer;width:100%}
 
     <footer class="alt">
       <button class="dugme hayalet" id="iptal">İptal</button>
+      <button class="dugme hayalet" id="alt-yardim" data-yardim="" style="display:none"><span data-ikon="soru"></span>Takıldın mı?</button>
       <span class="bosluk"></span>
       <span class="sayac" id="sayac"></span>
       <button class="dugme ikincil" id="geri"><span data-ikon="sol"></span>Geri</button>
@@ -586,6 +738,11 @@ select.giris{cursor:pointer;width:100%}
   </main>
 </div>
 
+<div class="cekmece-perde" id="yardim-perde"></div>
+<aside class="cekmece" id="yardim" aria-label="Yardım">
+  <div class="c-ust"><span class="bant-ikon" data-ikon="soru"></span><div><b>Takıldın mı?</b><span>Telegram ve BotFather'da sık karşılaşılanlar</span></div><button id="yardim-kapat" title="Kapat" data-ikon="kapat"></button></div>
+  <div class="c-liste" id="c-liste"></div>
+</aside>
 <div class="perde" id="perde"><div class="pencere" id="pencere"></div></div>
 <div class="bildirim" id="bildirim"><span data-ikon="uyari"></span><span id="bildirim-yazi"></span></div>
 
@@ -620,7 +777,13 @@ const IKON = {
   kilit:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   dislik:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
   terazi:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
-  cop:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>'
+  cop:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  asagi:'<path d="M6 9l6 6 6-6"/>',
+  soru:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5h.01"/>',
+  indir:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  bilgisayar:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  kapat:'<path d="M6 6l12 12M18 6L6 18"/>',
+  oynat:'<path d="M8 5v14l11-7z"/>', dur:'<path d="M8 5v14M16 5v14"/>'
 };
 function ikon(ad, kalinlik){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(kalinlik||2)+'" stroke-linecap="round" stroke-linejoin="round">'+(IKON[ad]||'')+'</svg>'; }
 function ikonlariDoldur(kok){ (kok||document).querySelectorAll('[data-ikon]').forEach(e=>{ if(!e.dataset.dolu){ e.insertAdjacentHTML('afterbegin', ikon(e.dataset.ikon)); e.dataset.dolu=1; } }); }
@@ -696,6 +859,8 @@ function goster(){
   $('#geri').style.visibility = sira===0 ? 'hidden' : 'visible';
   $('#ileri').innerHTML = sira===ADIMLAR.length-1 ? 'Bitir'+ikon('tik',2.6) : 'İleri'+ikon('sag');
   $('#icerik').scrollTop = 0;
+  $('#alt-yardim').style.display = (a.id==='bot' || a.id==='kisiler') ? '' : 'none';
+  if(a.id!=='bot' && a.id!=='kisiler') yardimKapat();
   yanCiz();
   if(a.giris) a.giris();
 }
@@ -767,26 +932,148 @@ function hosgeldinKur(){
 
 /* ---------- 2. bot ---------- */
 let gorselZaman = null;
+const BF_ADIMLAR = [
+  {b:"BotFather'ı aç, <b>BAŞLAT</b>'a dokun", d:"Yukarıdaki düğme ya da QR kod BotFather'ı doğrudan açar. Kendin ararsan arama kutusuna <code>@BotFather</code> yaz ve adının yanında <b>mavi tik</b> olanı seç; benzer adlı başka hesaplar sahtedir."},
+  {b:"<code>/newbot</code> yaz ve gönder", d:"BotFather İngilizce sorar: <i>“How are we going to call it?”</i>, yani <b>“Botuna ne ad verelim?”</b>"},
+  {b:"Bota bir ad ver", d:"Sohbette görünecek addır; Türkçe ve boşluklu olabilir, ör. <b>Ofis Jarvis</b>. Ardından <i>“choose a username”</i> der: kullanıcı adı ister."},
+  {b:"Sonu <b>bot</b> ile biten kullanıcı adı ver", d:"Boşluk ve Türkçe harf olmaz, ör. <code>ofis_jarvis_bot</code>. <i>“already taken”</i> derse o ad alınmış: sonuna rakam ekleyip yeniden gönder (<code>ofis_jarvis_34_bot</code>)."},
+  {b:"Anahtarı kopyala", d:"<i>“Done! Congratulations…”</i> mesajında <i>“Use this token…”</i> satırının altındaki uzun yazı anahtardır: <code>123456789:AAH…</code>. Üstüne tıkla ya da dokun, kopyalanır. Telefonda yaptıysan mesajı <b>Kayıtlı Mesajlar</b>'a ilet; bilgisayarda Telegram Desktop ya da web.telegram.org'dan kopyala."},
+  {b:"Aşağıya yapıştır, <b>Doğrula</b>'ya bas", d:"Kutuya tıkla, <b>Ctrl+V</b> ile yapıştır. Bu anahtar botunun şifresidir: kimseyle paylaşma, ekran görüntüsünü gönderme."},
+];
+const BF_SOHBET = [   // [adım, kim, metin (HTML), Türkçesi]
+  [1,'o','I can help you create and manage Telegram bots.<br><b>/newbot</b> - create a new bot','Bot açmana yardım ederim. Yeni bot: /newbot'],
+  [2,'ben','/newbot'],
+  [2,'o','Alright, a new bot. How are we going to call it?','Botuna ne ad verelim?'],
+  [3,'ben','Ofis Jarvis'],
+  [3,'o','Good. Now let\'s choose a username for your bot. It must end in “bot”.','Sonu “bot” ile biten bir kullanıcı adı seç.'],
+  [4,'ben','ofis_jarvis_bot'],
+  [5,'o','Done! Congratulations on your new bot. Use this token to access the HTTP API:<span class="anahtar-yazi">123456789:AAHk2J…</span>','Tamam, botun hazır! Anahtarın bu.'],
+];
+const BF_YAZILAN = {2:'/newbot', 3:'Ofis Jarvis', 4:'ofis_jarvis_bot'};
+let bfAdim = 1, bfOto = true, bfZaman = null;
 function telefonCiz(){
   const t = $('#telefon');
   if(B.gorseller && B.gorseller.length){
     let i = 0;
+    $('#tel-kontrol').style.display = 'none';
     const ciz = ()=>{ t.innerHTML = '<div class="ekran"><div class="centik"></div><div class="t-resim" style="padding-top:34px"><img src="'+B.gorseller[i]+'" alt="BotFather adım '+(i+1)+'"></div>'+
       '<div class="t-noktalar">'+B.gorseller.map((_,j)=>'<b class="'+(j===i?'acik':'')+'" data-j="'+j+'"></b>').join('')+'</div></div>';
       t.querySelectorAll('.t-noktalar b').forEach(b=> b.onclick=()=>{ i=+b.dataset.j; ciz(); }); };
     ciz(); clearInterval(gorselZaman);
     gorselZaman = setInterval(()=>{ if(ADIMLAR[sira].id==='bot'){ i=(i+1)%B.gorseller.length; ciz(); } }, 4500);
     $('#tel-not').textContent = 'BotFather adımları (sırayla değişir; noktaya basarak geçebilirsin).';
-    return;
+    basamaklariCiz(); bfGoster(1); return;
   }
-  const akis = [['ben','/start'],['o','Merhaba! Yeni bot açmak için /newbot yaz.'],['ben','/newbot'],['o','Botuna bir ad ver.'],
-    ['ben','Ofis Jarvis'],['o','Şimdi sonu "bot" ile biten bir kullanıcı adı seç.'],['ben','ofis_jarvis_bot'],
-    ['o','Tamam, botun hazır! Anahtarın:<span class="anahtar-yazi">123456789:AAHk2J…</span>']];
-  t.innerHTML = '<div class="ekran"><div class="centik"></div>'+
-    '<div class="t-ust"><span class="avatar" style="background:linear-gradient(135deg,#0ea5c6,#5b5bf0)">BF</span><div><b>BotFather</b><span>● bot</span></div></div>'+
-    '<div class="t-sohbet">'+akis.map((m,i)=>'<div class="balon '+m[0]+'" style="animation-delay:'+(0.35+i*0.55).toFixed(2)+'s">'+(m[0]==='o'?m[1]:kacir(m[1]))+'</div>').join('')+'</div>'+
-    '<div class="t-alt"><div>Mesaj yaz…</div><i>'+ikon('gonder',2.4)+'</i></div></div>';
+  t.innerHTML = '<div class="ekran"><div class="t-durum"><span>09:41</span><i><b style="height:4px"></b><b style="height:6px"></b><b style="height:8px"></b><b style="height:10px"></b></i></div><div class="centik"></div>'+
+    '<div class="t-ust"><span class="avatar" style="background:linear-gradient(135deg,#0ea5c6,#5b5bf0)">BF</span><div><b>BotFather<span class="dogrulu">'+ikon('tik',3.4)+'</span></b><span>bot</span></div></div>'+
+    '<div class="t-sohbet">'+BF_SOHBET.map(m=>'<div class="balon '+m[1]+' gizli" data-a="'+m[0]+'">'+(m[1]==='o'?m[2]:kacir(m[2]))+(m[3]?'<small>'+kacir(m[3])+'</small>':'')+'</div>').join('')+'</div>'+
+    '<div class="t-alt" id="t-alt"></div><div id="t-tost"></div></div>';
+  $('#tel-geri').innerHTML = ikon('sol'); $('#tel-ileri').innerHTML = ikon('sag');
+  $('#tel-geri').onclick = ()=> bfElle(bfAdim>1 ? bfAdim-1 : BF_ADIMLAR.length);
+  $('#tel-ileri').onclick = ()=> bfElle(bfAdim % BF_ADIMLAR.length + 1);
+  $('#tel-oynat').onclick = ()=>{ bfOto=!bfOto; bfGoster(bfAdim); };
+  basamaklariCiz(); bfGoster(1);
+  clearInterval(bfZaman);
+  bfZaman = setInterval(()=>{ if(bfOto && ADIMLAR[sira].id==='bot' && !$('#yardim').classList.contains('acik')) bfGoster(bfAdim % BF_ADIMLAR.length + 1); }, 4300);
 }
+function basamaklariCiz(){
+  $('#bf-basamaklar').innerHTML = BF_ADIMLAR.map((a,i)=>'<div class="basamak" data-n="'+(i+1)+'"><span class="no">'+(i+1)+'</span><div><div class="b-baslik">'+a.b+'</div><div class="b-detay">'+a.d+'</div></div></div>').join('');
+  document.querySelectorAll('#bf-basamaklar .basamak').forEach(e=> e.onclick=()=>{ bfOto=false; bfGoster(+e.dataset.n); });
+}
+function bfElle(n){ bfOto=false; bfGoster(n); const a=document.querySelector('#bf-basamaklar .basamak.aktif'); if(a) a.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+function bfGoster(n){
+  bfAdim = n;
+  document.querySelectorAll('#bf-basamaklar .basamak').forEach(e=>{ const k=+e.dataset.n; e.classList.toggle('aktif', k===n); e.classList.toggle('gecti', k<n);
+    e.querySelector('.no').innerHTML = k<n ? ikon('tik',3) : k; });
+  if(B.gorseller && B.gorseller.length) return;
+  let kacinci = 0;
+  document.querySelectorAll('#telefon .balon').forEach(e=>{
+    const a = +e.dataset.a;
+    e.classList.toggle('gizli', a>n);
+    e.classList.remove('yeni','durgun');
+    if(a<n) e.classList.add('durgun');
+    else if(a===n){ e.style.animation='none'; void e.offsetWidth; e.style.animation=''; e.style.animationDelay=(0.15+kacinci*0.7)+'s'; e.classList.add('yeni'); kacinci++; }
+  });
+  const k = document.querySelector('#telefon .anahtar-yazi'); if(k) k.classList.toggle('kopyala', n===5);
+  $('#t-alt').innerHTML = n===1 ? '<span class="t-baslat">BAŞLAT</span>'
+    : '<div class="'+(BF_YAZILAN[n+1] ? 'yazili' : '')+'">'+kacir(BF_YAZILAN[n+1] || 'Mesaj yaz…')+'</div><i>'+ikon('gonder',2.4)+'</i>';
+  $('#t-tost').innerHTML = n===6 ? '<div class="t-tost">✓ Anahtar panoya kopyalandı</div>' : '';
+  $('#tel-adim').textContent = 'Adım '+n+' / '+BF_ADIMLAR.length;
+  $('#tel-oynat').innerHTML = ikon(bfOto ? 'dur' : 'oynat');
+}
+const YARDIM = [
+  {id:'yok', ikon:'telefon', b:"Telegram'ım yok, nasıl kurarım?", h:
+    '<p>Telegram ücretsizdir; telefon numaranla açılır.</p><div class="dugmeler">'+
+    '<button class="dugme ikincil kucuk" data-bagla="https://play.google.com/store/apps/details?id=org.telegram.messenger">Google Play</button>'+
+    '<button class="dugme ikincil kucuk" data-bagla="https://apps.apple.com/app/telegram-messenger/id686449807">App Store</button>'+
+    '<button class="dugme ikincil kucuk" data-bagla="https://desktop.telegram.org/">Telegram Desktop</button>'+
+    '<button class="dugme ikincil kucuk" data-bagla="https://web.telegram.org/">web.telegram.org</button></div>'+
+    '<p style="margin-top:8px">Uygulamayı aç → telefon numaranı <b>+90</b> ile yaz → SMS kodunu gir → adını yaz. Hepsi bu.</p>'},
+  {id:'bulamadim', ikon:'robot', b:"BotFather'ı bulamıyorum ya da düğme bir şey açmıyor", h:
+    '<p>Bilgisayarda Telegram Desktop yoksa düğme tarayıcıda <b>t.me/BotFather</b> sayfasını açar; oradaki düğmeyle Telegram\'a geçersin.</p>'+
+    '<p>Telefonda en kolayı: ekrandaki <b>QR kodu</b> kamerayla okutmak.</p>'+
+    '<p>Elle ararken arama kutusuna <code>@BotFather</code> yaz, <b>mavi tikli</b> olanı seç.</p><div class="dugmeler">'+
+    '<button class="dugme ikincil kucuk" data-bagla="https://t.me/BotFather">t.me/BotFather</button>'+
+    '<button class="dugme ikincil kucuk" data-bagla="https://web.telegram.org/">web.telegram.org</button></div>'},
+  {id:'alinmis', ikon:'kisiler', b:'“Sorry, this username is already taken”', h:
+    '<p>O kullanıcı adını başkası almış. Sonuna rakam ya da firma kısaltması ekle: <code>ofis_jarvis_34_bot</code>, <code>abc_mimarlik_bot</code>.</p>'+
+    '<p>BotFather aynı soruyu yeniden sorar; yeni adı yazıp göndermen yeter, baştan başlamana gerek yok.</p>'},
+  {id:'gecersiz', ikon:'uyari', b:'“Sorry, this username is invalid”', h:
+    '<p>Kullanıcı adı kuralları: 5–32 karakter; yalnız İngilizce harf, rakam ve alt çizgi (<code>_</code>); sonu <b>bot</b> ile biter.</p><p>Boşluk ve <b>ç ğ ı ö ş ü</b> olmaz.</p>'},
+  {id:'kaybettim', ikon:'anahtar', b:'Anahtarı kaybettim / sohbet kayboldu', h:
+    '<p>BotFather\'a <code>/mybots</code> yaz → botunu seç → <b>API Token</b>\'a dokun. Anahtar yeniden görünür; kopyalayıp buraya yapıştır.</p>'},
+  {id:'unauthorized', ikon:'carpi', b:'“Unauthorized” ya da “anahtarı tanımadı” hatası', h:
+    '<p>Anahtar eksik ya da fazla kopyalanmış, ya da sonradan yenilenmiş.</p>'+
+    '<p><code>/mybots</code> → bot → <b>API Token</b>\'dan yeniden kopyala. Baştaki rakamlar ve iki nokta (<code>:</code>) dahil hepsini al; başta ya da sonda boşluk kalmasın.</p>'},
+  {id:'cevapyok', ikon:'mesaj', b:'Bota yazdım ama burada görünmüyorum', h:
+    '<ul><li>Doğru bota mı yazdın? Adı bu ekrandaki <b>@ad</b> ile aynı olmalı. En kolayı QR kodu okutmak.</li>'+
+    '<li>Önce <b>BAŞLAT</b>\'a dokun, sonra “merhaba” yaz.</li>'+
+    '<li>Bu pencere açık kalsın; birkaç saniye bekle.</li>'+
+    '<li>“başka bir yerde çalışıyor” uyarısı çıktıysa Jarvis zaten açık: görev çubuğundaki Jarvis\'i kapatıp yeniden yaz.</li>'+
+    '<li>Olmadıysa aşağıdaki “Telegram\'a bağlanılamıyor” maddesine bak.</li></ul>'},
+  {id:'ag', ikon:'ag', b:"Telegram'a bağlanılamıyor (ofis ağı engelliyor olabilir)", h:
+    '<p>Jarvis Telegram\'la arka planda <b>api.telegram.org</b> adresi üzerinden konuşur. Bu, senin tarayıcıda açacağın bir sayfa değil; yalnız bilgi işlem birimine söylemen için.</p>'+
+    '<ul><li>Hızlı deneme: telefonunun internetini paylaş (kişisel erişim noktası), bilgisayarı ona bağla, tekrar dene.</li>'+
+    '<li>Kalıcı çözüm: bilgi işleme “<b>api.telegram.org</b> adresine 443 numaralı bağlantı noktasından çıkış açılsın” de.</li></ul>'},
+  {id:'myt', ikon:'bilgi', b:'my.telegram.org, api_id ya da api_hash gerekiyor mu?', h:
+    '<p><b>Hayır.</b> Onlar kendi Telegram hesabınla program yazmak içindir. Jarvis bir <b>bot</b> olarak çalışır; BotFather\'ın verdiği tek anahtar yeter. my.telegram.org\'a girmene gerek yok.</p>'},
+  {id:'calindi', ikon:'kilit', b:'Anahtarı biri gördü ya da yanlışlıkla paylaştım', h:
+    '<p>BotFather\'a <code>/mybots</code> → bot → <b>API Token</b> → <b>Revoke current token</b>. Eski anahtar artık çalışmaz; yenisini buraya yapıştırıp <b>Doğrula</b>\'ya bas.</p>'},
+];
+function yardimCiz(){
+  $('#c-liste').innerHTML = YARDIM.map(y=>'<details class="sss" data-id="'+y.id+'"><summary><span class="s-ikon">'+ikon(y.ikon)+'</span><span>'+y.b+'</span><span class="ok">'+ikon('asagi')+'</span></summary><div class="s-ic">'+y.h+'</div></details>').join('');
+}
+function yardimAc(id){
+  if(!id) id = ADIMLAR[sira].id==='kisiler' ? 'cevapyok' : '';
+  document.querySelectorAll('.sss').forEach(d=> d.open = d.dataset.id===id);
+  $('#yardim').classList.add('acik'); $('#yardim-perde').classList.add('acik');
+  const d = id && document.querySelector('.sss[data-id="'+id+'"]');
+  if(d){ setTimeout(()=>d.scrollIntoView({block:'nearest', behavior:'smooth'}), 60); d.classList.remove('vurgu'); void d.offsetWidth; d.classList.add('vurgu'); }
+  else $('#c-liste').scrollTop = 0;
+}
+function yardimKapat(){ $('#yardim').classList.remove('acik'); $('#yardim-perde').classList.remove('acik'); }
+function hataYardimi(metin){
+  const m = String(metin||'');
+  if(/tanımadı|Unauthorized/.test(m)) return 'unauthorized';
+  if(/başka bir yerde çalışıyor/.test(m)) return 'cevapyok';
+  if(/İnternete ulaşamadım|bağlan/i.test(m)) return 'ag';
+  return '';
+}
+function durumYardimli(el, tur, metin){
+  durum(el, tur, metin);
+  const y = hataYardimi(metin);
+  if(y) el.querySelector('div').insertAdjacentHTML('beforeend', ' <button class="dugme-baglanti" data-yardim="'+y+'">Ne yapmalıyım?</button>');
+}
+const qrOnbellek = {};
+async function qrDoldur(el, url){
+  if(!el || (el.dataset.url===url && el.innerHTML)) return;
+  el.dataset.url = url; el.innerHTML = '';
+  let svg = qrOnbellek[url];
+  if(svg === undefined){ try{ svg = await api.qr(url); }catch(e){ svg = ''; } qrOnbellek[url] = svg; }
+  if(el.dataset.url === url) el.innerHTML = svg || '<span class="soluk" style="font-size:10px">QR yok</span>';
+}
+const tgAdres = ad => B.telegram_masaustu ? 'tg://resolve?domain='+ad : 'https://t.me/'+ad;
 function botKartCiz(){
   const k = $('#bot-kart');
   if(D.dogrulanan && D.dogrulanan === $('#token').value.trim())
@@ -800,7 +1087,7 @@ async function dogrula(){
   try{
     const s = await api.dogrula(t);
     if(s.ok){ D.dogrulanan=t; D.bot=s.bot_adi; D.botAd=s.ad; durum($('#bot-durum'),'',''); botKartCiz(); merkezKonfeti($('#bot-kart'), 40); }
-    else { D.dogrulanan=''; durum($('#bot-durum'),'kirmizi', s.hata); }
+    else { D.dogrulanan=''; durumYardimli($('#bot-durum'),'kirmizi', s.hata); }
   } catch(e){ D.dogrulanan=''; durum($('#bot-durum'),'kirmizi', String(e)); }
   d.disabled = false;
 }
@@ -815,7 +1102,8 @@ function kisileriCiz(){
   l.querySelectorAll('.kisi').forEach(e=> e.onclick=()=>{ const v=D.kisiler.get(+e.dataset.k); v.secili=!v.secili; kisileriCiz(); });
 }
 function radarCiz(yakalanan){
-  $('#bota-git-yazi').textContent = '@'+D.bot+' botunu aç';
+  $('#bota-git-yazi').textContent = 'Botu aç';
+  $('#bota-git-not').textContent = '@'+D.bot;
   const y = $('#radar-yazi');
   if(yakalanan){
     $('#radar').classList.add('yakalandi'); y.classList.remove('noktalar');
@@ -833,7 +1121,7 @@ function kisiGeldi(k, ad){
   D.kisiler.set(k, {ad, secili: v ? v.secili : true});
   if(yeni){ kisileriCiz(); radarCiz(ad); durum($('#dinleme-uyari'),'',''); if(ADIMLAR[sira].id==='kisiler') merkezKonfeti($('#radar'), 80); }
 }
-async function dinlemeBasla(){ radarCiz(null); kisileriCiz(); durum($('#dinleme-uyari'),'',''); try{ await api.dinle_baslat(); }catch(e){} }
+async function dinlemeBasla(){ radarCiz(null); kisileriCiz(); qrDoldur($('#bot-qr'), 'https://t.me/'+D.bot); durum($('#dinleme-uyari'),'',''); try{ await api.dinle_baslat(); }catch(e){} }
 function dinlemeDur(){ try{ api.dinle_durdur(); }catch(e){} }
 function elleEkle(){
   const g=$('#el-numara'), m=g.value.trim();
@@ -1001,7 +1289,7 @@ async function yokla(){
   try{
     for(const o of await api.olaylar()){
       if(o.tur==='kisi') kisiGeldi(o.id, o.ad);
-      else if(o.tur==='uyari') durum($('#dinleme-uyari'),'turuncu', o.metin);
+      else if(o.tur==='uyari') durumYardimli($('#dinleme-uyari'),'turuncu', o.metin);
       else if(o.tur==='katmanlar') katmanlarGeldi(o);
       else if(o.tur==='turler') turlerGeldi(o);
     }
@@ -1017,22 +1305,31 @@ async function basla(){
   e.kisiler.forEach(k=> D.kisiler.set(k.id, {ad:k.ad, secili:true}));
   $('#token').value = e.token || ''; $('#klasor').value = e.klasor || ''; D.klasor = e.klasor || ''; D.varsayilan = e.varsayilan || '';
   if(B.gelistirme) $('#gelistirme-not').style.display='';
-  hosgeldinKur(); telefonCiz(); ikonlariDoldur();
+  hosgeldinKur(); yardimCiz(); telefonCiz(); ikonlariDoldur();
+  $('#botfather-ac').dataset.bagla = tgAdres('BotFather');
+  $('#botfather-not').textContent = B.telegram_masaustu ? 'Telegram Desktop bulundu: doğrudan uygulamada açılır.'
+    : 'Tarayıcıda açılır, oradan Telegram\'a geçersin. Bilgisayarında Telegram yoksa QR kodu telefonla okut.';
+  document.querySelectorAll('[data-qr]').forEach(e=> qrDoldur(e, e.dataset.qr));
+  $('#tg-yok-ac').onclick = ()=> $('#tg-yok').classList.toggle('acik');
+  $('#yardim-kapat').onclick = yardimKapat; $('#yardim-perde').onclick = yardimKapat;
   anahtarBagla($('#baslangic'), D.baslangic, v=>D.baslangic=v);
   anahtarBagla($('#simdi-baslat'), D.simdi, v=>D.simdi=v);
   $('#ileri').onclick = ileri; $('#geri').onclick = ()=>git(sira-1); $('#iptal').onclick = iptal;
   $('#dogrula').onclick = dogrula;
   $('#token').addEventListener('keydown', ev=>{ if(ev.key==='Enter') dogrula(); });
   $('#token').addEventListener('input', botKartCiz);
-  document.querySelectorAll('[data-bagla]').forEach(b=> b.onclick=()=>api.bagla_ac(b.dataset.bagla));
-  $('#bota-git').onclick = ()=> api.bagla_ac('https://t.me/'+D.bot);
+  document.addEventListener('click', ev=>{
+    const b = ev.target.closest('[data-bagla]'); if(b){ ev.preventDefault(); api.bagla_ac(b.dataset.bagla); return; }
+    const y = ev.target.closest('[data-yardim]'); if(y){ ev.preventDefault(); yardimAc(y.dataset.yardim); }
+  });
+  $('#bota-git').onclick = ()=> api.bagla_ac(tgAdres(D.bot));
   $('#el-ekle').onclick = elleEkle; $('#el-numara').addEventListener('keydown', ev=>{ if(ev.key==='Enter') elleEkle(); });
   $('#klasor').addEventListener('input', ()=>{ clearTimeout(klasorZaman); klasorZaman=setTimeout(klasoruSay, 250); });
   $('#klasor-sec').onclick = async ()=>{ const y = await api.klasor_sec($('#klasor').value.trim()); if(y){ $('#klasor').value=y; klasoruSay(); } };
   $('#varsayilan').onchange = ev=> D.varsayilan = ev.target.value;
   $('#ornek-cizim').onchange = ev=> D.ornek = ev.target.value;
   $('#katman-oku').onclick = katmanOku;
-  document.addEventListener('keydown', ev=>{ if(ev.key==='Escape' && $('#perde').classList.contains('acik')) perdeKapat(); });
+  document.addEventListener('keydown', ev=>{ if(ev.key!=='Escape') return; if($('#yardim').classList.contains('acik')) yardimKapat(); else if($('#perde').classList.contains('acik')) perdeKapat(); });
   if(D.klasor) klasoruSay();
   goster(); yokla();
   window.JARVIS_HAZIR = true;
