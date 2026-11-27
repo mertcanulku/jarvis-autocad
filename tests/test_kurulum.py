@@ -98,5 +98,6 @@ def test_bilgilendirme_kurulum_dosyasiyla_ayni():
 def test_tum_moduller_derlenir():
     """PyInstaller derlenemeyen modülü sessizce atlar: exe'de 'modül yok' hatası çıkmasın."""
     import importlib
-    for ad in ("jarvis.uygulama", "jarvis.yollar", "jarvis.kurulum.sistem", "jarvis.kurulum.arayuz"):
+    for ad in ("jarvis.uygulama", "jarvis.yollar", "jarvis.kurulum.sistem", "jarvis.kurulum.arayuz",
+               "jarvis.kurulum.web"):
         importlib.import_module(ad)

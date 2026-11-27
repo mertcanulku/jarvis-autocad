@@ -40,3 +40,4 @@ Filename: "{sys}\taskkill.exe"; Parameters: "/IM Jarvis.exe /F"; Flags: runhidde
 
 [UninstallDelete]
 Type: files; Name: "{userstartup}\Jarvis.lnk"
+Type: filesandordirs; Name: "{localappdata}\Jarvis\webview"
