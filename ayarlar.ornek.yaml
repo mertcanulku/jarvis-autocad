@@ -1,0 +1,35 @@
+# Jarvis ayarları. Bu dosyayı "ayarlar.yaml" adıyla kopyala ve doldur.
+# ayarlar.yaml git'e gitmez (.gitignore), bot anahtarın sende kalır.
+
+# BotFather'dan aldığın bot anahtarı (README: "1. Telegram botu aç")
+bot_token: ""
+
+# Botu kullanabilecek Telegram kullanıcı numaraları.
+# Numaranı bilmiyorsan: ayarları doldur, botu çalıştır, ona yaz; numaranı söyler.
+izinli_kullanicilar:
+  - 123456789
+
+# DWG dosyalarının bulunduğu klasör (ağ yolu da olur: \\sunucu\proje\planlar)
+cizim_klasoru: "C:/Planlar"
+
+# İsteğe bağlı: sorulmadan kullanılacak çizim (klasördeki dosya adı)
+varsayilan_cizim: ""
+
+# Hazır kısayollar: cümlede anahtar kelime geçerse bu filtreyle sayılır.
+# katman: katman adı (joker olur: KAPI*), blok: blok adı, tur: AutoCAD nesne türü
+# (ARC, LINE, LWPOLYLINE, INSERT, CIRCLE, TEXT...). Boş bırakılan alan filtreye girmez.
+kisayollar:
+  kapilar:
+    anahtar_kelimeler: [kapı]
+    katman: "KAPI*"
+    tur: ARC          # kapı yayları
+    etiket: kapı
+  pencereler:
+    anahtar_kelimeler: [pencere]
+    katman: "PENCERE*"
+    tur: INSERT
+    etiket: pencere
+  kolonlar:
+    anahtar_kelimeler: [kolon]
+    katman: "KOLON*"
+    etiket: kolon

@@ -1,0 +1,9 @@
+ayarlar.yaml
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.dwg
+*.bak
+*.log
+ornek/*.dxf
