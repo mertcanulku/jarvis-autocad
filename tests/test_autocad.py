@@ -135,7 +135,7 @@ def test_kapi_yaylari_13(cizim):
     s = say(cizim, Istek(katman="KAPI*", tur="ARC", etiket="kapı"), acad=acad, ekran_al=False)
     assert s.toplam == 13
     assert s.kirilim == {"ARC": 13}
-    assert acad.acilan[0].SelectionSets.Item("JARVIS").vurgu is True
+    assert s.ekran is None  # ekran_al=False: vurgu/görüntü yok
 
 
 def test_asil_dosya_acilmaz_kopya_salt_okunur(cizim):
