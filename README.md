@@ -81,6 +81,10 @@ kisayollar:
 
 Katman adını bilmiyorsan, AutoCAD'de bir kapı yayını seçip Özellikler panelindeki **Katman** satırına bak.
 
+### Asistanın adı
+
+"Jarvis" demek istemiyorsan sihirbazın son adımında (ya da `ayarlar.yaml` > `asistan_adi`) başka bir ad ver: bot kendini o adla tanıtır. Telegram'da sohbetin üstünde görünen bot adı ayrıdır; onu BotFather'da `/setname` ile değiştirirsin. Program, kısayollar ve klasörler yine "Jarvis" adıyla durur.
+
 ## Bilmen gerekenler
 
 - **Yalnız model alanı sayılır.** Pafta ya da yerleşimlerdeki çizimler sayılmaz.

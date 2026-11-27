@@ -56,7 +56,7 @@ def main(argv: list[str]) -> int:
             bekleme = min(bekleme * 2, 60)
 
     bot = Bot(ayarlar, gonder=tg.gonder, foto=tg.foto)
-    print(f"Jarvis hazır: @{ben.get('username')}  (çizim klasörü: {ayarlar.cizim_klasoru})")
+    print(f"{ayarlar.asistan_adi} hazır: @{ben.get('username')}  (çizim klasörü: {ayarlar.cizim_klasoru})")
     print("Telegram'dan bota yaz. Kapatmak için bu pencereyi kapat ya da Ctrl+C.")
     bekleme = 1
     while True:

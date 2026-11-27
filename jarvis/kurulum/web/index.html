@@ -393,6 +393,17 @@ select.giris{cursor:pointer;width:100%}
 .baslangic-izgara svg.ekran-resim{width:100%;height:auto}
 
 /* ---------- 7. bitti ---------- */
+.ad-kart{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:14px}
+.ad-kart .alan{margin-top:12px}
+.ad-kart .giris{font-size:15px;font-weight:600}
+.ad-kart .durum{margin:10px 0 0}
+.ad-not{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;line-height:1.45}
+.ad-not svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--ana)}
+.ad-onizleme{background:#f4f6fb;border-radius:16px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px}
+.ad-onizleme .o-ust{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--soluk);margin-bottom:2px}
+.ad-onizleme .o-ust svg{width:22px;height:22px;flex:none}
+.ad-onizleme .balon{opacity:1;transform:none;animation:none;max-width:100%;font-size:12.5px}
+.ad-onizleme .balon b{color:#4338ca}
 .ozet-izgara{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ozet{display:flex;gap:12px;align-items:flex-start;padding:16px;animation:gir .4s both}
 .ozet .o-ikon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
@@ -710,6 +721,23 @@ select.giris{cursor:pointer;width:100%}
 
       <!-- 7. bitti -->
       <div class="sayfa" data-sayfa="bitti">
+        <div class="kart ad-kart">
+          <div>
+            <h2><span class="k-ikon" data-ikon="kalem"></span>Asistanın adı</h2>
+            <p class="soluk" style="margin:2px 0 0">Telegram'da kendini bu adla tanıtır. İstemezsen <b>Jarvis</b> kalsın; istersen ofisine uygun bir ad ver.</p>
+            <div class="alan">
+              <input class="giris" id="asistan-adi" maxlength="20" spellcheck="false" autocomplete="off" placeholder="Jarvis" aria-label="Asistanın adı">
+              <button class="dugme hayalet kucuk" id="ad-sifirla" style="display:none">Jarvis'e dön</button>
+            </div>
+            <div class="durum" id="ad-durum"></div>
+            <p class="soluk ad-not"><span data-ikon="bilgi"></span><span>Telegram'da sohbetin üstünde görünen bot adı (<b id="ad-bot">@bot</b>) ayrıdır: onu BotFather'da verdin, değiştirmek istersen BotFather'a <b>/setname</b> yaz. Bilgisayardaki program yine “Jarvis” adıyla durur.</span></p>
+          </div>
+          <div class="ad-onizleme" aria-label="Telegram'da nasıl görünür">
+            <div class="o-ust" id="ad-ust"></div>
+            <div class="balon o" id="ad-balon1"></div>
+            <div class="balon o" id="ad-balon2"></div>
+          </div>
+        </div>
         <div class="ozet-izgara" id="ozet"></div>
         <div class="ozet-alt">
           <div id="ozet-acilis"></div>
@@ -759,6 +787,7 @@ const IKON = {
   bayrak:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   tik:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   mesaj:'<path d="M4 5h16v11H8l-4 4z"/>',
+  kalem:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   resim:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>',
   gonder:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
   anahtar:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
@@ -803,7 +832,7 @@ const TUR_ADLARI = {LINE:'çizgi',ARC:'yay',CIRCLE:'daire',INSERT:'blok',LWPOLYL
 /* ---------- durum ---------- */
 let api = null;
 let B = null;   // api.baslangic() verisi
-const D = { onay:false, dogrulanan:'', bot:'', botAd:'', kisiler:new Map(), klasor:'', klasorVar:false, cizimler:[],
+const D = { ad:'Jarvis', adHata:'', onay:false, dogrulanan:'', bot:'', botAd:'', kisiler:new Map(), klasor:'', klasorVar:false, cizimler:[],
   varsayilan:'', ornek:'', katmanlar:null, tahmin:{}, secim:{}, baslangic:true, simdi:true };
 let sira = 0, enIleri = 0;
 
@@ -834,8 +863,8 @@ const ADIMLAR = [
    alt:"Bilgisayar açıldığında Jarvis de sessizce açılsın; sen hiçbir şey yapmadan Telegram'dan cevap versin."},
   {id:'bitti', yan:"Hazır", yanAlt:"Özet ve bitir", ikon:'bayrak',
    baslik:"Her şey hazır",
-   alt:"Seçtiklerine son bir kez bak. Bitir'e basınca ayarlar kaydedilir ve telefonuna deneme mesajı gider.",
-   giris:ozetCiz},
+   alt:"İstersen asistanına bir ad ver, seçtiklerine son bir kez bak. Bitir'e basınca ayarlar kaydedilir ve telefonuna deneme mesajı gider.",
+   giris:ozetCiz, kontrol:()=> D.adHata || null},
 ];
 
 /* ---------- gezinme ---------- */
@@ -1242,7 +1271,31 @@ function turlerGeldi(o){
 /* ---------- 7. bitti ---------- */
 function kisaYol(y){ const p = y.split(/[\\/]+/).filter(Boolean); return (y.length > 34 && p.length > 2) ? '…\\'+p.slice(-2).join('\\') : y; }
 function secimler(){ const s={}; B.nesneler.forEach(n=>{ const x=D.secim[n.ad]; s[n.ad] = x.katman ? [x.katman, x.tur||null] : null; }); return s; }
+function ornekKomut(){
+  const ilk = B.nesneler.find(n=> D.secim[n.ad] && D.secim[n.ad].katman);
+  return ilk ? (ilk.etiket+'ları say').replace('pencereları','pencereleri') : '/cizimler';
+}
+const LOGO_KUCUK = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#logo)"/><path d="M28 13.5v13.5a6.5 6.5 0 0 1-12 3.4" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><circle cx="35.5" cy="12.5" r="3.4" fill="#fff"/></svg>';
+function adOnizle(){
+  const ad = kacir(D.ad);
+  $('#ad-ust').innerHTML = LOGO_KUCUK + '<span>'+kacir(D.botAd || ('@'+(D.bot||'botun')))+' · Telegram</span>';
+  $('#ad-balon1').innerHTML = '✅ <b>'+ad+'</b> kuruldu. Denemek için bana "'+kacir(ornekKomut())+'" yaz.';
+  $('#ad-balon2').innerHTML = 'Ben <b>'+ad+'</b>. Ofisteki AutoCAD’de çizimini açıp sayarım.';
+  $('#ad-bot').textContent = '@'+(D.bot||'botun');
+  $('#ad-sifirla').style.display = D.ad===B.varsayilan_ad && !D.adHata ? 'none' : '';
+}
+let adSira = 0;
+async function adDegisti(){
+  const ham = $('#asistan-adi').value, benim = ++adSira;
+  if(!ham.trim()){ D.ad = B.varsayilan_ad; D.adHata=''; durum($('#ad-durum'),'',''); adOnizle(); return; }  // boş: Jarvis
+  let r; try{ r = await api.ad_kontrol(ham); } catch(e){ return; }
+  if(benim !== adSira) return;  // daha yeni bir tuşa basıldı
+  if(r.ok){ D.ad = r.ad; D.adHata=''; durum($('#ad-durum'),'',''); }
+  else { D.adHata = 'Asistanın adı: '+r.hata; durum($('#ad-durum'),'kirmizi', r.hata); }
+  adOnizle();
+}
 function ozetCiz(){
+  adOnizle();
   const kisiler = seciliKisiler().map(k=>D.kisiler.get(k).ad);
   const renk = ['#6366f1,#818cf8','#0ea5c6,#22d3ee','#16a34a,#4ade80','#f59e0b,#fbbf24','#ec4899,#f472b6','#8b5cf6,#a78bfa','#0f766e,#2dd4bf'];
   const kartlar = [
@@ -1263,7 +1316,7 @@ async function bitir(){
   const d = $('#ileri'); d.disabled = true; d.innerHTML = '<span class="donen"></span>Kaydediliyor…';
   let s;
   try{
-    s = await api.bitir({kisiler:seciliKisiler(), klasor:D.klasor, varsayilan:D.varsayilan, secimler:secimler(), baslangic:D.baslangic, simdi_baslat:D.simdi});
+    s = await api.bitir({asistan_adi:D.ad, kisiler:seciliKisiler(), klasor:D.klasor, varsayilan:D.varsayilan, secimler:secimler(), baslangic:D.baslangic, simdi_baslat:D.simdi});
   } catch(e){ s = {ok:false, hata:String(e)}; }
   d.disabled = false; d.innerHTML = 'Bitir'+ikon('tik',2.6);
   if(!s.ok){
@@ -1272,8 +1325,8 @@ async function bitir(){
   }
   const uyari = (s.uyarilar||[]).map(u=>'<div class="durum turuncu" style="margin:0">'+ikon('uyari',2.2)+'<div>'+kacir(u)+'</div></div>').join('');
   perde('<div class="basari-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-    "<h2>Kurulum tamam!</h2><p>Telefonuna gelen mesaja bak ve Jarvis'e ilk sorunu yaz.</p>"+
-    '<div class="telefon-mesaj"><div class="balon o">✅ Jarvis kuruldu. Denemek için bana "'+kacir(s.ornek)+'" yaz.</div></div>'+
+    "<h2>Kurulum tamam!</h2><p>Telefonuna gelen mesaja bak ve ilk sorunu yaz.</p>"+
+    '<div class="telefon-mesaj"><div class="balon o">✅ '+kacir(s.ad||D.ad)+' kuruldu. Denemek için bana "'+kacir(s.ornek)+'" yaz.</div></div>'+
     (uyari ? '<div class="uyarilar">'+uyari+'</div>' : '')+
     '<div class="dugmeler"><button class="dugme ana buyuk" onclick="kapat()">Kapat</button></div>');
   konfeti(innerWidth/2, innerHeight/2-80, 140);
@@ -1302,6 +1355,10 @@ async function basla(){
   B = await api.baslangic();
   const e = B.eski;
   B.nesneler.forEach(n=>{ const x=e.secimler[n.ad]; D.secim[n.ad] = {katman: x ? x.katman : '', tur: x ? (x.tur||null) : null, turler:null}; });
+  D.ad = e.asistan_adi || B.varsayilan_ad;
+  $('#asistan-adi').value = D.ad===B.varsayilan_ad ? '' : D.ad; $('#asistan-adi').maxLength = B.ad_en_uzun;
+  $('#asistan-adi').addEventListener('input', adDegisti);
+  $('#ad-sifirla').onclick = ()=>{ $('#asistan-adi').value=''; adDegisti(); $('#asistan-adi').focus(); };
   e.kisiler.forEach(k=> D.kisiler.set(k.id, {ad:k.ad, secili:true}));
   $('#token').value = e.token || ''; $('#klasor').value = e.klasor || ''; D.klasor = e.klasor || ''; D.varsayilan = e.varsayilan || '';
   if(B.gelistirme) $('#gelistirme-not').style.display='';

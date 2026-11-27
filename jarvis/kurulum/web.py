@@ -20,11 +20,13 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from .. import yollar
-from ..ayarlar import AyarHatasi, yukle
+from ..ayarlar import (AD_EN_UZUN, VARSAYILAN_AD, AyarHatasi, asistan_adi_hatasi, asistan_adi_temizle,
+                       yukle)
 from . import mantik, sistem
 
 BASLIK = "Jarvis kurulumu"
 WEB = Path(__file__).resolve().parent / "web"
+IKON = WEB / "jarvis.ico"  # pencere köşesi + görev çubuğu (paket/ikon_uret.py üretir)
 TURLER = [("hepsi", None), ("blok", "INSERT"), ("yay", "ARC"), ("çoklu çizgi", "LWPOLYLINE"),
           ("daire", "CIRCLE"), ("çizgi", "LINE")]
 # Sihirbazın açabileceği adresler: Telegram, uygulama mağazaları. Başka hiçbir şey açılmaz.
@@ -120,13 +122,16 @@ class Api:
             "ayar_yolu": str(yollar.ayar_yolu().resolve()),
             "gorseller": self._gorseller(),
             "telegram_masaustu": telegram_masaustu_var(),
-            "eski": {"token": "", "kisiler": [], "klasor": "", "varsayilan": "", "secimler": {}},
+            "varsayilan_ad": VARSAYILAN_AD,
+            "ad_en_uzun": AD_EN_UZUN,
+            "eski": {"asistan_adi": VARSAYILAN_AD, "token": "", "kisiler": [], "klasor": "", "varsayilan": "", "secimler": {}},
         }
         try:
             a = yukle(yollar.ayar_yolu(), kontrol_et=False)
         except AyarHatasi:
             return veri
         eski = veri["eski"]
+        eski["asistan_adi"] = a.asistan_adi
         eski["token"] = a.bot_token or ""
         eski["kisiler"] = [{"id": int(k), "ad": str(k)} for k in a.izinli_kullanicilar]
         if str(a.cizim_klasoru) not in (".", ""):
@@ -146,6 +151,13 @@ class Api:
             except OSError:
                 pass
         return sonuc
+
+    # ---------- asistanın adı ----------
+    @staticmethod
+    def ad_kontrol(ad: str) -> dict:
+        temiz = asistan_adi_temizle(ad)
+        hata = asistan_adi_hatasi(temiz)
+        return {"ok": hata is None, "ad": temiz, "hata": hata or ""}
 
     # ---------- bot ----------
     def dogrula(self, token: str) -> dict:
@@ -278,7 +290,12 @@ class Api:
 
     # ---------- bitir ----------
     def bitir(self, veri: dict) -> dict:
-        """veri: kisiler [id], klasor, varsayilan, secimler {ad: [katman, tur]|None}, baslangic, simdi_baslat."""
+        """veri: asistan_adi, kisiler [id], klasor, varsayilan, secimler {ad: [katman, tur]|None}, baslangic,
+        simdi_baslat."""
+        kontrol = self.ad_kontrol(veri.get("asistan_adi") or VARSAYILAN_AD)
+        if not kontrol["ok"]:
+            return {"ok": False, "hata": "Asistanın adı: " + kontrol["hata"]}
+        asistan = kontrol["ad"]
         if not self._token:
             return {"ok": False, "hata": "Bot anahtarı doğrulanmamış. Telegram botu adımına dönüp \"Doğrula\"ya bas."}
         kisiler = [int(k) for k in veri.get("kisiler") or []]
@@ -292,7 +309,7 @@ class Api:
             katman = str(s[0]).strip() if s else ""
             secimler[ad] = (katman, s[1] or None) if katman else None
         metin = mantik.ayar_metni(self._token, kisiler, klasor,
-                                  varsayilan if varsayilan in _cizimler(klasor) else None, secimler)
+                                  varsayilan if varsayilan in _cizimler(klasor) else None, secimler, asistan)
         try:
             mantik.yaz(yollar.ayar_yolu(), metin)
         except OSError as e:
@@ -311,7 +328,7 @@ class Api:
 
         ornek = next((f"{mantik.NESNELER[a][0]}ları say".replace("pencereları", "pencereleri")
                       for a, s in secimler.items() if s), "/cizimler")
-        uyarilar += sistem.deneme_mesaji(self._token, kisiler, ornek)
+        uyarilar += sistem.deneme_mesaji(self._token, kisiler, ornek, asistan)
 
         if veri.get("simdi_baslat"):
             if exe:
@@ -321,7 +338,7 @@ class Api:
                     uyarilar.append(f"Jarvis başlatılamadı: {e}")
             else:
                 uyarilar.append("Geliştirme modu: botu jarvis.bat ile başlat.")
-        return {"ok": True, "uyarilar": uyarilar, "ornek": ornek}
+        return {"ok": True, "uyarilar": uyarilar, "ornek": ornek, "ad": asistan}
 
     # ---------- kapanış ----------
     def kapat(self) -> bool:
@@ -369,13 +386,15 @@ def main() -> int:
     except Exception:
         return _klasik()
     api = Api()
+    sistem.pencere_kimligi()
     try:
         pencere = webview.create_window(BASLIK, str(WEB / "index.html"), js_api=api, width=1120, height=780,
                                         min_size=(1000, 700), background_color="#0b1020")
         api._pencere = pencere
         pencere.events.closed += api._temizle
         depo = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "Jarvis" / "webview"
-        webview.start(gui="edgechromium", debug=bool(os.environ.get("JARVIS_DEBUG")), storage_path=str(depo))
+        webview.start(gui="edgechromium", debug=bool(os.environ.get("JARVIS_DEBUG")), storage_path=str(depo),
+                      icon=str(IKON) if IKON.is_file() else None)
     except Exception:
         api._temizle()
         return _klasik()

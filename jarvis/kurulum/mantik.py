@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from ..ayarlar import VARSAYILAN_AD, asistan_adi_hatasi, asistan_adi_temizle
 from ..komut import sadele
 
 _TOKEN = re.compile(r"^\d{5,15}:[A-Za-z0-9_-]{30,}$")
@@ -83,7 +84,7 @@ def _joker_kacir(ad: str) -> str:
 
 
 def ayar_metni(token: str, kullanicilar: list[int], klasor: Path | str, varsayilan: str | None,
-               secimler: dict[str, tuple[str, str | None] | None]) -> str:
+               secimler: dict[str, tuple[str, str | None] | None], asistan_adi: str = "Jarvis") -> str:
     kisayollar = {}
     for ad, secim in secimler.items():
         if not secim or not secim[0]:
@@ -95,7 +96,9 @@ def ayar_metni(token: str, kullanicilar: list[int], klasor: Path | str, varsayil
             k["tur"] = tur
         k["etiket"] = etiket
         kisayollar[ad] = k
+    ad = asistan_adi_temizle(asistan_adi)
     veri = {
+        "asistan_adi": ad if not asistan_adi_hatasi(ad) else VARSAYILAN_AD,
         "bot_token": token.strip(),
         "izinli_kullanicilar": [int(k) for k in kullanicilar],
         "cizim_klasoru": str(Path(klasor)).replace("\\", "/") if not str(klasor).startswith("\\\\") else str(klasor),

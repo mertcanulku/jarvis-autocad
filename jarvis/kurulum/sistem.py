@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import queue
 import subprocess
+import sys
 import threading
 from pathlib import Path
 
@@ -106,13 +107,13 @@ class KisiDinleyici:
         self._dur.set()
 
 
-def deneme_mesaji(token: str, kullanicilar: list[int], ornek: str) -> list[str]:
+def deneme_mesaji(token: str, kullanicilar: list[int], ornek: str, ad: str = "Jarvis") -> list[str]:
     """Her kişiye kurulum bitti mesajı. Dönen: gönderilemeyenler için hata metinleri."""
     tg = Telegram(token.strip())
     hatalar = []
     for k in kullanicilar:
         try:
-            tg.gonder(k, f"✅ Jarvis kuruldu. Denemek için bana \"{ornek}\" yaz.\n/yardim ile tüm komutları görürsün.")
+            tg.gonder(k, f"✅ {ad} kuruldu. Denemek için bana \"{ornek}\" yaz.\n/yardim ile tüm komutları görürsün.")
         except Exception as e:
             hatalar.append(f"{k}: {_hata_metni(e)}")
     return hatalar
@@ -181,6 +182,20 @@ class AcadIsci:
 
 
 # ---------- Windows ----------
+
+UYGULAMA_KIMLIGI = "MertBuilds.Jarvis.Kurulum"
+
+
+def pencere_kimligi() -> None:
+    """Görev çubuğu sihirbazı python.exe'nin altına toplamasın, kendi (Jarvis) ikonuyla göstersin."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(UYGULAMA_KIMLIGI)
+    except Exception:
+        pass
+
 
 def baslangica_ekle(exe: Path) -> Path:
     """Başlangıç klasörüne simge durumunda açılan Jarvis kısayolu."""

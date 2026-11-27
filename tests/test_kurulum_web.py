@@ -150,14 +150,14 @@ def test_bitir_ayar_yazar_ve_deneme_mesaji_gonderir(tmp_path, monkeypatch):
     monkeypatch.setattr(web.yollar, "ayar_yolu", lambda: yol)
     monkeypatch.setattr(web.yollar, "jarvis_exe", lambda: None)
     monkeypatch.setattr(web.sistem, "baslangictan_kaldir", lambda: None)
-    monkeypatch.setattr(web.sistem, "deneme_mesaji", lambda t, k, o: giden.append((t, k, o)) or [])
+    monkeypatch.setattr(web.sistem, "deneme_mesaji", lambda t, k, o, ad: giden.append((t, k, o, ad)) or [])
     api = web.Api()
     api._token = TOKEN
     s = api.bitir({"kisiler": [111, "222"], "klasor": str(tmp_path), "varsayilan": "plan.dwg",
                    "secimler": {"kapilar": ["KAPI", "ARC"], "pencereler": None, "kolonlar": ["  ", None]},
                    "baslangic": False, "simdi_baslat": False})
-    assert s == {"ok": True, "uyarilar": [], "ornek": "kapıları say"}
-    assert giden == [(TOKEN, [111, 222], "kapıları say")]
+    assert s == {"ok": True, "uyarilar": [], "ornek": "kapıları say", "ad": "Jarvis"}
+    assert giden == [(TOKEN, [111, 222], "kapıları say", "Jarvis")]
     a = yukle(yol, kontrol_et=False)
     assert a.bot_token == TOKEN and a.izinli_kullanicilar == [111, 222]
     assert a.varsayilan_cizim == "plan.dwg"
@@ -176,3 +176,20 @@ def test_webview2_yoksa_tkintere_duser(monkeypatch):
 def test_mantik_ve_sistem_ayni_modul():
     assert web.sistem is sistem and web.mantik is mantik
     assert Path(web.__file__).parent == Path(sistem.__file__).parent
+
+
+def test_arayuz_betigi_sozdizimi_dogru(tmp_path):
+    """Tek bir tırnak hatası tüm sihirbazı boş bırakır: betik node ile denetlenir (node yoksa atlanır)."""
+    import re
+    import shutil
+    import subprocess
+
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node yok")
+    html = (web.WEB / "index.html").read_text(encoding="utf-8")
+    betik = tmp_path / "s.js"
+    betik.write_text(re.findall(r"<script>(.*?)</script>", html, re.S)[-1], encoding="utf-8")
+    s = subprocess.run([node, "--check", str(betik)], capture_output=True, text=True, encoding="utf-8")
+    assert s.returncode == 0, s.stderr

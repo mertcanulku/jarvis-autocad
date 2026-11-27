@@ -8,10 +8,10 @@ from typing import Callable
 
 from . import autocad
 from .autocad import SayimHatasi, Sonuc
-from .ayarlar import Ayarlar
+from .ayarlar import VARSAYILAN_AD, Ayarlar
 from .komut import coz, sadele
 
-YARDIM = """Ben Jarvis. Ofisteki AutoCAD'de çizimini açıp sayarım. Asıl dosyana dokunmam, kopyasını salt okunur açarım.
+YARDIM_SABLON = """Ben {ad}. Ofisteki AutoCAD'de çizimini açıp sayarım. Asıl dosyana dokunmam, kopyasını salt okunur açarım.
 
 Örnek:
 • kapıları say
@@ -23,6 +23,13 @@ YARDIM = """Ben Jarvis. Ofisteki AutoCAD'de çizimini açıp sayarım. Asıl dos
 Çizim seçmek için:
 /cizimler  çizimleri listeler
 /cizim 2   2. çizimi seçer (adı da yazabilirsin: /cizim zemin)"""
+
+
+def yardim_metni(ad: str = VARSAYILAN_AD) -> str:
+    return YARDIM_SABLON.replace("{ad}", ad)
+
+
+YARDIM = yardim_metni()
 
 UZANTILAR = (".dwg", ".dxf")
 
@@ -36,6 +43,7 @@ class Bot:
         self.arka_plan = arka_plan
         self._kilit = threading.Lock()
         self._secili: dict[int, str] = {}
+        self.yardim = yardim_metni(getattr(ayarlar, "asistan_adi", None) or VARSAYILAN_AD)
 
     # ---------- çizimler ----------
     def cizimler(self) -> list[Path]:
@@ -96,7 +104,7 @@ class Bot:
         komut, _, arg = metin.partition(" ")
         komut = sadele(komut.split("@")[0])
         if komut in ("/start", "/yardim", "/help"):
-            return self.gonder(sohbet, YARDIM)
+            return self.gonder(sohbet, self.yardim)
         if komut == "/cizimler":
             return self.gonder(sohbet, self._liste_metni(sohbet))
         if komut == "/cizim":
@@ -104,7 +112,7 @@ class Bot:
 
         istek = coz(metin, self.ayarlar.kisayollar)
         if istek is None:
-            return self.gonder(sohbet, "Anlamadım. " + YARDIM.split("\n\n", 1)[1])
+            return self.gonder(sohbet, "Anlamadım. " + self.yardim.split("\n\n", 1)[1])
         cizim = self._hangi_cizim(sohbet)
         if cizim is None:
             return self.gonder(sohbet, "Önce hangi çizimde sayacağımı seç.\n\n" + self._liste_metni(sohbet))

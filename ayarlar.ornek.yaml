@@ -1,6 +1,10 @@
 # Jarvis ayarları. Bu dosyayı "ayarlar.yaml" adıyla kopyala ve doldur.
 # ayarlar.yaml git'e gitmez (.gitignore), bot anahtarın sende kalır.
 
+# İsteğe bağlı: asistanın Telegram'da kendine verdiği ad ("Ben Jarvis."). Boşsa Jarvis.
+# 2-20 karakter; harf, rakam, boşluk ve - ' . olabilir. Telegram'da görünen bot adı ayrıdır (BotFather /setname).
+asistan_adi: "Jarvis"
+
 # BotFather'dan aldığın bot anahtarı (README: "1. Telegram botu aç")
 bot_token: ""
 

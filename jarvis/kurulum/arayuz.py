@@ -10,7 +10,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from .. import yollar
-from ..ayarlar import AyarHatasi, yukle
+from ..ayarlar import VARSAYILAN_AD, AyarHatasi, asistan_adi_hatasi, asistan_adi_temizle, yukle
 from . import mantik, sistem
 
 BASLIK = "Jarvis kurulumu"
@@ -27,6 +27,12 @@ class Sihirbaz(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title(BASLIK)
+        ikon = Path(__file__).resolve().parent / "web" / "jarvis.ico"
+        if ikon.is_file():
+            try:
+                self.iconbitmap(default=str(ikon))  # köşede ve görev çubuğunda Python tüyü yerine Jarvis
+            except tk.TclError:
+                pass
         self.geometry("780x660")
         self.minsize(700, 560)
         stil = ttk.Style(self)
@@ -41,6 +47,7 @@ class Sihirbaz(tk.Tk):
         self.dinleyici: sistem.KisiDinleyici | None = None
 
         # durum
+        self.asistan_adi = tk.StringVar(value=VARSAYILAN_AD)
         self.token = tk.StringVar()
         self.dogrulanan_token = ""
         self.bot_adi = ""
@@ -89,6 +96,7 @@ class Sihirbaz(tk.Tk):
             a = yukle(yollar.ayar_yolu(), kontrol_et=False)
         except AyarHatasi:
             return
+        self.asistan_adi.set(a.asistan_adi)
         self.token.set(a.bot_token)
         for k in a.izinli_kullanicilar:
             self.kisiler[k] = (str(k), tk.BooleanVar(value=True))
@@ -534,6 +542,15 @@ class Sihirbaz(tk.Tk):
     # ---------- 7. bitti ----------
     def s_bitti(self):
         self._baslik("Hazır", "Bitir'e basınca ayarlar kaydedilir ve telefonuna deneme mesajı gider.")
+        adk = ttk.LabelFrame(self.govde, text="Asistanın adı", padding=12)
+        adk.pack(fill="x", pady=(4, 0))
+        satir = ttk.Frame(adk)
+        satir.pack(fill="x")
+        ttk.Entry(satir, textvariable=self.asistan_adi, width=24).pack(side="left")
+        ttk.Label(satir, text="  Telegram'da kendini bu adla tanıtır (istemezsen Jarvis kalsın).",
+                  style="Not.TLabel").pack(side="left")
+        self._paragraf(adk, "Telegram'da görünen bot adı ayrıdır: onu BotFather'da verdin (/setname ile değişir). "
+                            "Bilgisayardaki program yine \"Jarvis\" adıyla durur.", style="Not.TLabel")
         ozet = ttk.LabelFrame(self.govde, text="Özet", padding=12)
         ozet.pack(fill="x", pady=8)
         kisiler = ", ".join(self.kisiler[k][0] for k in self.secili_kisiler())
@@ -548,10 +565,14 @@ class Sihirbaz(tk.Tk):
         self._paragraf(self.govde, f"Ayar dosyası: {yollar.ayar_yolu()}", style="Not.TLabel")
 
     def _bitir(self):
+        ad = asistan_adi_temizle(self.asistan_adi.get()) or VARSAYILAN_AD
+        hata = asistan_adi_hatasi(ad)
+        if hata:
+            return messagebox.showerror(BASLIK, f"Asistanın adı: {hata}", parent=self)
         self.ileri_d.state(["disabled"])
         varsayilan = self.varsayilan.get()
         metin = mantik.ayar_metni(self.dogrulanan_token, self.secili_kisiler(), self.klasor.get().strip(),
-                                  varsayilan if varsayilan in self.cizimler() else None, self.secimler())
+                                  varsayilan if varsayilan in self.cizimler() else None, self.secimler(), ad)
         try:
             mantik.yaz(yollar.ayar_yolu(), metin)
         except OSError as e:
@@ -570,7 +591,7 @@ class Sihirbaz(tk.Tk):
 
         ornek = next((f"{mantik.NESNELER[a][0]}ları say".replace("pencereları", "pencereleri")
                       for a, s in self.secimler().items() if s), "/cizimler")
-        uyarilar += sistem.deneme_mesaji(self.dogrulanan_token, self.secili_kisiler(), ornek)
+        uyarilar += sistem.deneme_mesaji(self.dogrulanan_token, self.secili_kisiler(), ornek, ad)
 
         if exe and self.simdi_baslat.get():
             try:
@@ -580,7 +601,7 @@ class Sihirbaz(tk.Tk):
         elif not exe and self.simdi_baslat.get():
             uyarilar.append("Geliştirme modu: botu jarvis.bat ile başlat.")
 
-        mesaj = "Kurulum tamam. Telefonuna gelen mesaja bak ve Jarvis'e ilk sorunu yaz."
+        mesaj = "Kurulum tamam. Telefonuna gelen mesaja bak ve ilk sorunu yaz."
         if uyarilar:
             mesaj += "\n\nDikkat:\n• " + "\n• ".join(uyarilar)
         messagebox.showinfo(BASLIK, mesaj, parent=self)
@@ -594,5 +615,6 @@ def main() -> int:
             ctypes.windll.shcore.SetProcessDpiAwareness(1)  # yüksek çözünürlükte bulanık yazı olmasın
         except Exception:
             pass
+        sistem.pencere_kimligi()
     Sihirbaz().mainloop()
     return 0
