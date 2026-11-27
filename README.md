@@ -26,28 +26,29 @@ Katman adında Türkçe harf farkı sorun olmaz: `kolon_cizgi` yazsan da `KOLON_
 ## Gerekenler
 
 - Windows ve **tam AutoCAD** (AutoCAD 2023'te denendi; COM destekleyen diğer sürümlerde de çalışması beklenir). **AutoCAD LT desteklenmez**, çünkü dışarıdan kumanda (COM) LT'de yok.
-- Python 3.10 ya da üstü ([python.org](https://www.python.org/downloads/), kurarken **Add to PATH** işaretli olsun).
-- Bir Telegram hesabı.
+- Telefonda Telegram.
+- Python gerekmez: kurulum dosyası her şeyi içinde getirir.
 
-## Kurulum (10 dakika)
+## Kurulum (5 dakika)
 
-### 1. Telegram botu aç
-1. Telegram'da **@BotFather**'a yaz: `/newbot`.
-2. Bota bir ad ve `..._bot` ile biten bir kullanıcı adı ver.
-3. Verdiği anahtarı (`123456789:AA...`) kopyala. Bu anahtar şifre gibidir, kimseyle paylaşma.
+1. **Releases** sayfasından `JarvisKurulum-<sürüm>.exe` dosyasını indir ve çalıştır.
+2. Windows mavi bir **"Windows bilgisayarınızı korudu"** penceresi gösterebilir. Bunun nedeni dosyanın ücretli kod imzası olmaması, virüs olduğu anlamına gelmez: **Ek bilgi → Yine de çalıştır**'a bas. (İçinde ne olduğunu görmek istersen kaynak kod bu depoda; kurulum dosyasını `paket\derle.bat` ile kendin de üretebilirsin.)
+3. Kurulum yönetici izni istemez. Bitince **kurulum sihirbazı** kendiliğinden açılır ve seni adım adım götürür:
+   - **Bilgilendirme:** Jarvis'in bu bilgisayarda neye eriştiği yazar (AutoCAD'i açar, çizimin kopyasını okur, yalnız AutoCAD penceresinin görüntüsünü Telegram'a yollar, internette yalnız Telegram'a bağlanır). Okuyup **Okudum, onaylıyorum** demeden ilerlenmez.
+   - **Telegram botu:** BotFather'da bot açmayı anlatır. Verdiği anahtarı yapıştırırsın, sihirbaz hemen doğrular.
+   - **Kendini tanıt:** telefondan bota "merhaba" yazarsın, numaran kendiliğinden yakalanır. Ofisten başkası da kullanacaksa o da yazar.
+   - **Çizim klasörü:** DWG'lerin durduğu klasörü seçersin (ağ klasörü de olur).
+   - **Neyi sayalım:** bir çizim seçersin, Jarvis katmanlarını okur ve kapı/pencere/kolon katmanını tahmin eder. Katmanda ne olduğunu gösterir ("13 yay, 13 çizgi"), sen onaylar ya da değiştirirsin.
+   - **Açılışta başlasın mı:** işaretlersen Windows açılınca Jarvis küçük bir pencere olarak kendiliğinden başlar.
+   - **Bitti:** ayarlar kaydedilir, telefonuna deneme mesajı gelir.
 
-### 2. Jarvis'i kur
-1. Bu depoyu indir (yeşil **Code → Download ZIP**) ve bir klasöre çıkar.
-2. `kur.bat` dosyasına çift tıkla. Paketleri kurar ve `ayarlar.yaml` dosyasını Not Defteri'nde açar.
-3. Şu alanları doldur:
-   - `bot_token`: BotFather'ın verdiği anahtar
-   - `cizim_klasoru`: DWG'lerinin olduğu klasör (ağ yolu da olur)
-   - `izinli_kullanicilar`: şimdilik örnek numara kalsın, bir sonraki adımda değiştireceksin
+Ayarları sonradan değiştirmek için Başlat menüsünden **Jarvis ayarları**'nı aç. Kaldırmak için **Ayarlar → Uygulamalar → Jarvis → Kaldır**.
 
-### 3. Telegram numaranı öğren
-1. `jarvis.bat` ile başlat ve telefondan bota herhangi bir şey yaz.
-2. Bot "yetkin yok, kullanıcı numaran: 98765..." diye cevap verir.
-3. O numarayı `izinli_kullanicilar` altına yaz ve `jarvis.bat`'ı kapatıp yeniden aç.
+### Geliştirici kurulumu (Python ile)
+1. Python 3.10+ kur, depoyu indir, `kur.bat`'ı çalıştır.
+2. Ya `.venv\Scripts\python -m jarvis.kurulum` ile sihirbazı aç ya da `ayarlar.yaml` dosyasını elle doldur (`bot_token`, `izinli_kullanicilar`, `cizim_klasoru`). Numaranı bilmiyorsan bota yaz, "yetkin yok, kullanıcı numaran: ..." diye söyler.
+3. `jarvis.bat` ile başlat.
+4. Kurulum dosyası üretmek için: `.venv\Scripts\pip install pyinstaller`, [Inno Setup](https://jrsoftware.org/isdl.php) kur, `paket\derle.bat`.
 
 ### 4. Dene
 Bota `/cizimler` yaz, bir çizim seç (`/cizim 1`), sonra `kapıları say` yaz.
@@ -119,6 +120,7 @@ MIT. İstediğin gibi kullan, değiştir, dağıt. Hiçbir garanti verilmez: say
 **Jarvis** counts things in your AutoCAD drawings when you message it on Telegram ("count the doors" → "13 doors, 16 s" plus a screenshot).
 
 - It opens a read-only copy of your DWG through COM and counts with a filtered selection set (layer, block name, entity type), so the number comes from AutoCAD itself, not from an AI guess.
-- Requirements: Windows, full AutoCAD (not LT) and Python 3.10+.
-- Setup: run `kur.bat`, fill in `ayarlar.yaml` (bot token, your Telegram user id, drawings folder), then run `jarvis.bat`.
+- Requirements: Windows and full AutoCAD (not LT). No Python needed for the installer.
+- Setup: download `JarvisKurulum-<version>.exe` from Releases (unsigned: SmartScreen → More info → Run anyway). A setup wizard shows what Jarvis can access and asks for consent, validates your BotFather token, captures your Telegram user id when you message the bot, reads your drawing's layers to map doors/windows/columns, and can start Jarvis with Windows.
+- From source: `kur.bat`, then `python -m jarvis.kurulum` (wizard) or edit `ayarlar.yaml` by hand, then `jarvis.bat`.
 - Commands are in Turkish. `/say katman=LAYER tur=ARC blok=NAME` works in any language.

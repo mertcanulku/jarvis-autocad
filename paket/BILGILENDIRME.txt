@@ -1,0 +1,12 @@
+﻿Jarvis: kurmadan önce oku
+
+Jarvis bu bilgisayarda neye erişir?
+
+• AutoCAD'i açar ve seçtiğin klasördeki çizimleri okur. Her sayımda çizimin KOPYASINI geçici klasöre alıp salt okunur açar; asıl dosyaya yazmaz, kaydetmez, silmez.
+• Sayım sonucunu gösterirken AutoCAD penceresinin ekran görüntüsünü alır ve Telegram'a gönderir. AutoCAD öne gelemezse görüntü göndermez; başka pencerelerin görüntüsünü almaz.
+• İnternette yalnız Telegram'a (api.telegram.org) bağlanır. Sayım sonucu, ekran görüntüsü ve çizim adları dışında hiçbir bilgi gönderilmez; çizim dosyaları ve bilgisayardaki diğer dosyalar hiçbir yere gitmez. Yapay zekâ servisi kullanmaz.
+• Botu yalnız senin izin verdiğin Telegram kullanıcıları kullanabilir; onlar bu bilgisayarda AutoCAD'e sayım yaptırabilir ve çizim adlarını görebilir.
+• Bot anahtarını kimseyle paylaşma: anahtarı ele geçiren botu kendi adına kullanabilir (izinli kişi listesi yine de sayım yaptırmasını engeller).
+• Ayarlar bu bilgisayarda (%APPDATA%\Jarvis) durur. İstersen Windows açılışına kısayol ekler.
+• Açık kaynaklıdır (MIT lisansı), olduğu gibi sunulur, hiçbir garanti verilmez. Önemli işlerde sayıları çizimden kontrol et.
+• Kaldırmak için: Ayarlar > Uygulamalar > Jarvis > Kaldır.

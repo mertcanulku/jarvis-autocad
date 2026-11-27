@@ -89,8 +89,8 @@ class Bot:
             return
         if kim not in self.ayarlar.izinli_kullanicilar:
             self.gonder(sohbet, f"Bu botu kullanma yetkin yok. Kullanıcı numaran: {kim}\n"
-                                "Botun sahibiysen bu numarayı ayarlar.yaml > izinli_kullanicilar listesine yaz "
-                                "ve Jarvis'i yeniden başlat.")
+                                "Botun sahibiysen Başlat menüsünden 'Jarvis ayarları'nı aç ve bu numarayı ekle "
+                                "(ya da ayarlar.yaml > izinli_kullanicilar listesine yazıp Jarvis'i yeniden başlat).")
             return
 
         komut, _, arg = metin.partition(" ")

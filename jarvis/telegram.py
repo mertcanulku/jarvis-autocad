@@ -37,6 +37,15 @@ class Telegram:
             self._sira = max(self._sira, g["update_id"] + 1)
         return [g["message"] for g in sonuc if "message" in g]
 
+    def onayla(self) -> None:
+        """Okunan mesajları Telegram'a "alındı" de: sonradan başlayan bot onları yeniden işlemesin."""
+        if self._sira:
+            self._cagir("getUpdates", zaman_asimi=15, data={"offset": self._sira, "timeout": 0})
+
+    def webhook_kaldir(self) -> None:
+        """Bot daha önce başka bir yerde webhook ile kullanıldıysa getUpdates çalışmaz."""
+        self._cagir("deleteWebhook", zaman_asimi=15)
+
     def gonder(self, sohbet: int, metin: str) -> None:
         for parca in [metin[i:i + 4000] for i in range(0, len(metin), 4000)] or [""]:
             self._dene(lambda p=parca: self._cagir("sendMessage", data={"chat_id": sohbet, "text": p}))
