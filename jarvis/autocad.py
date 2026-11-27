@@ -130,14 +130,21 @@ def _kopyala_ac(acad, cizim: Path):
     for d in _dene(lambda: _ogeler(acad.Documents)):
         try:
             if Path(str(d.FullName)).resolve() == kopya.resolve():
-                _dene(lambda d=d: d.Close(False))
+                _dene(lambda d=d: d.Close(False))  # önceki sayımın kopyası: kaydetmeden kapat
+                _bekle(acad)
         except Exception:
             pass
     try:
         shutil.copy2(cizim, kopya)
     except OSError as e:
         raise SayimHatasi(f"Çizim kopyalanamadı ({e.strerror}). Dosya başka yerde açık ya da erişim yok olabilir.") from e
-    _dene(lambda: setattr(acad, "Visible", True))
+    for _ in range(20):  # pencereyi göster; meşgulken pywin32 AttributeError verir, sayım için şart değil
+        try:
+            if not acad.Visible:
+                acad.Visible = True
+            break
+        except Exception:
+            time.sleep(0.3)
     _bekle(acad)
     belge = _dene(lambda: acad.Documents.Open(str(kopya), True))
     _bekle(acad)
@@ -200,25 +207,73 @@ def say(cizim: Path | str, istek: Istek, acad=None, ekran_al: bool = True) -> So
         k = kirilim_anahtar(n)
         kirilim[k] = kirilim.get(k, 0) + 1
 
-    try:
-        _dene(lambda: secim.Highlight(True))
-        _dene(lambda: acad.ZoomExtents())
-    except Exception:
-        pass  # görsel; sayıyı etkilemez
-
     ekran = None
     if ekran_al:
-        ekran = _ekran_goruntusu()
+        ekran = _ekran_goruntusu(acad, belge, nesneler)
     return Sonuc(toplam=len(nesneler), kirilim=kirilim, sure=time.time() - basla, ekran=ekran, cizim=cizim.name)
 
 
-def _ekran_goruntusu() -> Path | None:
+_VURGU_SINIRI = 3000
+
+
+def _vurgula(acad, belge, nesneler) -> None:
+    """Görsel: tüm çizime yakınlaş ve sayılanları AutoCAD'de seçili göster (mavi tutamaçlar).
+    Sayıyı etkilemez; komut satırına yalnız nesne kimlikleri (handle) gider."""
+    tutamaclar = [str(_dene(lambda n=n: n.Handle)) for n in nesneler[:_VURGU_SINIRI]]
+    _dene(lambda: belge.SendCommand("_.ZOOM _E "))
+    _bekle(acad)
+    _dene(lambda: belge.SendCommand("(setq jarvis:ss (ssadd)) "))
+    for i in range(0, len(tutamaclar), 100):
+        liste = " ".join(f'"{h}"' for h in tutamaclar[i:i + 100])
+        _dene(lambda l=liste: belge.SendCommand(f"(foreach h (list {l}) (ssadd (handent h) jarvis:ss)) "))
+        _bekle(acad)
+    _dene(lambda: belge.SendCommand("(sssetfirst nil jarvis:ss) (princ) "))
+    _bekle(acad)
+
+
+def _one_getir(hwnd) -> bool:
+    import win32api
+    import win32con
+    import win32gui
+
+    if win32gui.IsIconic(hwnd):
+        win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)
+    for _ in range(5):
+        win32api.keybd_event(win32con.VK_MENU, 0, 0, 0)  # Alt: Windows'un öne getirme kilidini aşar
+        win32api.keybd_event(win32con.VK_MENU, 0, win32con.KEYEVENTF_KEYUP, 0)
+        try:
+            win32gui.SetForegroundWindow(hwnd)
+        except Exception:
+            pass
+        time.sleep(0.4)
+        if win32gui.GetForegroundWindow() == hwnd:
+            win32api.keybd_event(win32con.VK_ESCAPE, 0, 0, 0)  # Alt'ın açtığı şerit kısayol harflerini kapat
+            win32api.keybd_event(win32con.VK_ESCAPE, 0, win32con.KEYEVENTF_KEYUP, 0)
+            return True
+    return False
+
+
+def _ekran_goruntusu(acad, belge, nesneler) -> Path | None:
+    """Yalnız AutoCAD penceresinin görüntüsü. AutoCAD öne gelemezse None: üstteki başka pencere
+    (e-posta, mesaj, muhasebe...) yanlışlıkla Telegram'a gitmesin."""
     try:
+        import win32gui
         from PIL import ImageGrab
-        time.sleep(0.7)
+
+        hwnd = int(_dene(lambda: acad.HWND))
+        if not _one_getir(hwnd):
+            return None
+        time.sleep(0.3)
+        try:
+            _vurgula(acad, belge, nesneler)
+        except Exception:
+            pass
+        time.sleep(0.8)
+        if win32gui.GetForegroundWindow() != hwnd:
+            return None
         _KOPYA_KLASORU.mkdir(parents=True, exist_ok=True)
         yol = _KOPYA_KLASORU / "ekran.png"
-        ImageGrab.grab(all_screens=False).save(yol)
+        ImageGrab.grab(bbox=win32gui.GetWindowRect(hwnd), all_screens=True).save(yol)
         return yol
     except Exception:
         return None
