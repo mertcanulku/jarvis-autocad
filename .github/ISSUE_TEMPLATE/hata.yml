@@ -1,0 +1,54 @@
+name: 🐞 Hata bildir
+description: Bir şey beklendiği gibi çalışmıyor
+labels: [hata]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler! **Bot anahtarı (token), Telegram numarası, gerçek proje yolu ya da müşteri çizimi paylaşma.**
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu?
+      description: Telegram'a ne yazdın, ne cevap geldi, ne bekliyordun?
+      placeholder: '"kapıları say" yazdım, "X katmanı bu çizimde yok" dedi ama katman var.'
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Nasıl tekrarlanır?
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: surum
+    attributes:
+      label: Jarvis sürümü
+      placeholder: "0.2.2"
+    validations:
+      required: true
+  - type: input
+    id: autocad
+    attributes:
+      label: AutoCAD sürümü ve dili
+      placeholder: "AutoCAD 2023 English"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows sürümü
+      placeholder: "Windows 11"
+  - type: dropdown
+    id: kurulum
+    attributes:
+      label: Nasıl kurdun?
+      options:
+        - Kurulum dosyası (JarvisKurulum.exe)
+        - Kaynak koddan (kur.bat)
+  - type: textarea
+    id: log
+    attributes:
+      label: Hata mesajı / ekran görüntüsü (isteğe bağlı)
+      description: Kişisel bilgileri karart.

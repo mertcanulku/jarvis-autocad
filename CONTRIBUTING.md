@@ -27,9 +27,16 @@ Beklenen sonuç: `toplam=13`.
 - Kullanıcıya giden metinler Türkçe ve kısa olmalı.
 - Yeni bir komut biçimi eklersen `tests/test_komut.py` dosyasına testini de ekle.
 
+## Nasıl katkı verilir?
+
+1. Büyük bir değişiklikse önce bir [öneri issue'su](https://github.com/mertcanulku/jarvis-autocad/issues/new/choose) aç, birlikte konuşalım.
+2. Depoyu fork'la, bir dal aç, değişikliği testleriyle yap.
+3. Pull request aç; şablondaki kontrol listesini doldur.
+
+Kod yazmadan da katkı verebilirsin: farklı bir AutoCAD sürümünde deneyip sonucu issue olarak yazmak, ofisinizin katman adlandırma alışkanlıklarını paylaşmak (sihirbazın tahminini iyileştirir) ya da README'deki bir yanlışı düzeltmek çok işe yarar.
+
+**Asla ekleme:** bot anahtarı, Telegram kullanıcı numarası, gerçek proje yolu, müşteri çizimi. `ayarlar.yaml` depoya girmez (`.gitignore`'da).
+
 ## Yol haritası
 
-- Serbest cümle desteği, isteğe bağlı Claude/OpenAI anahtarıyla ("kapıları ve pencereleri ayrı ayrı say")
-- Uzunluk ve alan metrajı (katmandaki çizgilerin toplam uzunluğu, kapalı alanlar)
-- Birden fazla çizimde toplu sayım
-- Sonuçları Excel'e yazma
+README'deki [Yol haritası](README.md#yol-haritası) bölümüne bak. Oradaki maddelerden birine el atmak istersen issue'da haber ver.

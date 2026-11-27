@@ -1,0 +1,23 @@
+name: 💡 Öneri
+description: Yeni bir komut, özellik ya da iyileştirme öner
+labels: [öneri]
+body:
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Hangi işini kolaylaştıracak?
+      placeholder: "Her hafta pencere metrajını elle çıkarıyorum..."
+    validations:
+      required: true
+  - type: textarea
+    id: istek
+    attributes:
+      label: Telegram'a ne yazmak isterdin, ne cevap gelmeli?
+      placeholder: '"pencereleri tipe göre say" → "PENCERE-90: 12, PENCERE-120: 6"'
+    validations:
+      required: true
+  - type: textarea
+    id: ek
+    attributes:
+      label: Ek bilgi
+      description: Ofisinizde katmanlar nasıl adlandırılıyor, hangi AutoCAD sürümü vb.
