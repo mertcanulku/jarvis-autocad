@@ -1,5 +1,5 @@
 ; Inno Setup 7 (6 da olur): dist\Jarvis klasörünü tek kurulum dosyası yapar. Çalıştır: paket\derle.bat
-#define Surum "0.2.2"
+#define Surum "0.2.3"
 
 [Setup]
 AppId={{6B0E6F0C-4E7A-4C55-9D8B-1A2C3E4F5A61}

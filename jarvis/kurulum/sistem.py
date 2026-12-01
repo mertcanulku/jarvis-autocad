@@ -44,8 +44,9 @@ def autocad_durumu() -> tuple[str, str]:
             pass
         return ""
 
-    if anahtar_var(winreg.HKEY_CLASSES_ROOT, r"AutoCAD.Application\CLSID"):
-        return "var", urun_adi(r"SOFTWARE\Autodesk\AutoCAD") or "AutoCAD"
+    from .. import autocad
+    if acadlar := autocad.kurulu_acadlar():  # 2023 öncesi sürümler genel 'AutoCAD.Application' kaydı olmadan da görülür
+        return "var", acadlar[0][1]
     if anahtar_var(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Autodesk\AutoCAD LT"):
         return "lt", urun_adi(r"SOFTWARE\Autodesk\AutoCAD LT") or "AutoCAD LT"
     return "yok", ""

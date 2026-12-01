@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import difflib
 import fnmatch
+import re
 import shutil
 import tempfile
 import time
@@ -65,20 +66,78 @@ def _bekle(acad, zaman_asimi: float = 120.0):
         time.sleep(0.2)
 
 
+_PROGID = "AutoCAD.Application"
+
+
+def kurulu_acadlar() -> list[tuple[str, str]]:
+    """Bu bilgisayardaki tam AutoCAD'ler, en yeni önce: [(ProgID, ürün adı)]. Kayıt defterine bakar, AutoCAD'i başlatmaz.
+
+    Genel 'AutoCAD.Application' kaydı 2023 öncesi kurulumlarda eksik olabiliyor ya da kaldırılmış başka bir sürümü
+    gösterebiliyor. Bu yüzden her sürüm HKLM\\SOFTWARE\\Autodesk\\AutoCAD\\R<ana>.<ara> altından bulunur ve kendi
+    ProgID'siyle (AutoCAD.Application.23.1 ya da .23) eşlenir. Genel kayıt çalışıyorsa listenin sonuna o da eklenir."""
+    try:
+        import winreg
+    except ImportError:
+        return []
+
+    def deger(kok, yol, ad=""):
+        try:
+            with winreg.OpenKey(kok, yol) as k:
+                return str(winreg.QueryValueEx(k, ad)[0])
+        except OSError:
+            return ""
+
+    def alt_anahtarlar(yol):
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, yol) as k:
+                return [winreg.EnumKey(k, i) for i in range(winreg.QueryInfoKey(k)[0])]
+        except OSError:
+            return []
+
+    def calisir(progid):  # kayıtlı ve gösterdiği acad.exe diskte (kaldırılmış sürümün artığı değil)
+        clsid = deger(winreg.HKEY_CLASSES_ROOT, progid + r"\CLSID")
+        if not clsid:
+            return False
+        sunucu = deger(winreg.HKEY_CLASSES_ROOT, rf"CLSID\{clsid}\LocalServer32")
+        m = re.match(r'\s*"?([^"]+?\.exe)', sunucu, re.I)
+        return Path(m[1]).exists() if m else not sunucu
+
+    kok = r"SOFTWARE\Autodesk\AutoCAD"
+    bulunan = []
+    for r in alt_anahtarlar(kok):
+        m = re.fullmatch(r"R(\d+)\.(\d+)", r)
+        if not m:
+            continue
+        progid = next((p for p in (f"{_PROGID}.{m[1]}.{m[2]}", f"{_PROGID}.{m[1]}") if calisir(p)), None)
+        if progid:
+            ad = next((n for u in alt_anahtarlar(rf"{kok}\{r}")
+                       if (n := deger(winreg.HKEY_LOCAL_MACHINE, rf"{kok}\{r}\{u}", "ProductName"))), "")
+            bulunan.append(((int(m[1]), int(m[2])), progid, ad or f"AutoCAD ({r})"))
+    sonuc = [(p, ad) for _, p, ad in sorted(bulunan, reverse=True)]
+    if calisir(_PROGID):
+        sonuc.append((_PROGID, sonuc[0][1] if sonuc else "AutoCAD"))
+    return sonuc
+
+
 def baglan():
-    """Açık AutoCAD'e bağlan; yoksa başlat."""
+    """Açık AutoCAD'e bağlan; yoksa başlat. Önce genel kayıt, sonra kurulu sürümlerin kendi kayıtları denenir."""
     try:
         import win32com.client
     except ImportError as e:
         raise SayimHatasi("pywin32 kurulu değil: kur.bat dosyasını çalıştır.") from e
-    try:
-        return win32com.client.GetActiveObject("AutoCAD.Application")
-    except Exception:
-        pass
-    try:
-        return win32com.client.Dispatch("AutoCAD.Application")
-    except Exception as e:
-        raise SayimHatasi("AutoCAD bulunamadı. Bu bilgisayarda tam AutoCAD kurulu olmalı (AutoCAD LT desteklenmez).") from e
+    progidler = [_PROGID] + [p for p, _ in kurulu_acadlar() if p != _PROGID]
+    for p in progidler:
+        try:
+            return win32com.client.GetActiveObject(p)
+        except Exception:
+            pass
+    hata = None
+    for p in progidler:
+        try:
+            return win32com.client.Dispatch(p)
+        except Exception as e:
+            hata = e
+    raise SayimHatasi("AutoCAD bulunamadı. Bu bilgisayarda tam AutoCAD kurulu olmalı (AutoCAD LT desteklenmez).") from hata
 
 
 def _dizi(tur: str, degerler):
