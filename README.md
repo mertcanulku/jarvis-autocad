@@ -37,7 +37,7 @@
 
 ## 1 dakikada başla
 
-1. **[Releases](https://github.com/mertcanulku/jarvis-autocad/releases/latest)** sayfasından `JarvisKurulum-0.2.2.exe` dosyasını indir (~23 MB).
+1. **[Releases](https://github.com/mertcanulku/jarvis-autocad/releases/latest)** sayfasından `JarvisKurulum-0.2.3.exe` dosyasını indir (~23 MB).
 2. Çalıştır. Windows mavi bir **"Windows bilgisayarınızı korudu"** penceresi gösterebilir:
    **Ek bilgi** (More info) → **Yine de çalıştır** (Run anyway).
    > Dürüst olalım: bu uyarı, dosyanın ücretli bir kod imzası sertifikası olmadığı için çıkıyor; virüs olduğu anlamına gelmez. İçeriğinden emin olmak istersen: kaynak kod bu depoda, sürüm sayfasında dosyanın **SHA256** özeti var, kurulum dosyasını `paket\derle.bat` ile kendin de üretebilirsin.
@@ -247,7 +247,7 @@ AutoCAD, Autodesk, Inc.'in tescilli markasıdır; bu proje Autodesk ya da Telegr
 - **Only talks to Telegram** (`api.telegram.org`, long-polling: no open ports). No AI services, no telemetry.
 - **Only allowed users**: the bot ignores anyone not on your list.
 - **Requirements:** Windows + full AutoCAD (tested on 2023; **LT is not supported**, it has no COM). No Python needed.
-- **Install:** download `JarvisKurulum-0.2.2.exe` from [Releases](https://github.com/mertcanulku/jarvis-autocad/releases/latest). It is unsigned, so SmartScreen may warn: *More info → Run anyway* (SHA256 is on the release page). A setup wizard (Turkish UI) walks you through BotFather, captures your Telegram user id, reads your drawing's layers to map doors/windows/columns and can start with Windows.
+- **Install:** download `JarvisKurulum-0.2.3.exe` from [Releases](https://github.com/mertcanulku/jarvis-autocad/releases/latest). It is unsigned, so SmartScreen may warn: *More info → Run anyway* (SHA256 is on the release page). A setup wizard (Turkish UI) walks you through BotFather, captures your Telegram user id, reads your drawing's layers to map doors/windows/columns and can start with Windows.
 - Commands are Turkish, but `/say katman=LAYER tur=ARC blok=NAME` works in any language.
 
 ---

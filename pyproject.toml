@@ -1,6 +1,6 @@
 [project]
 name = "jarvis-autocad"
-version = "0.2.2"
+version = "0.2.3"
 description = "Telegram'dan yaz, ofisteki AutoCAD katman/blok/nesne saysın."
 readme = "README.md"
 license = { text = "MIT" }
